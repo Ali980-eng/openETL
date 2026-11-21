@@ -7,7 +7,7 @@
  * @date 2024-06
  */
 
-#include "udt/bfs.hpp"
+#include "bfs.hpp"
 #include "numerical.hpp"
 #include "cformat/structure.h"
 #include <functional>
@@ -407,7 +407,7 @@ namespace etl
     class block_controller
     {
     private:
-        udt::bfs_16 state_form; // will indicate the type of the controller and the combination if it sireses or parallel
+        bfs_16 state_form; // will indicate the type of the controller and the combination if it sireses or parallel
         p_controller p_controller;
         i_controller i_controller;
         d_controller d_controller;

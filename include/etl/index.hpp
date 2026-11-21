@@ -86,7 +86,7 @@ namespace etl
          *
          * @return true if the index can be used, false otherwise.
          */
-        bool is_valid() const noexcept
+        bool valid() noexcept
         {
             return is_valid;
         }

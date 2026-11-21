@@ -1,4 +1,4 @@
-#include "udt/bfs/bfs_8.hpp"
+#include "etl/bfs/bfs_8.hpp"
 #include <cmath>
 
 #pragma once
@@ -27,7 +27,7 @@ namespace etl
          * float values will take the flag: 6
          * long double values will take the flag: 7
          */
-        udt::bfs_8 flag;
+        etl::bfs_8 flag;
         float d_float;
 
     public:
