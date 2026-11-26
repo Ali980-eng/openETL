@@ -14,7 +14,7 @@
 #ifndef ETL___MULTIDIMENSIONAL_HPP
 #define ETL___MULTIDIMENSIONAL_HPP
 
-#include "multidimensional/vector.hpp"
+#include "multidimensional/vector_1d.hpp"
 #include "multidimensional/vector_2d.hpp"
 #include "multidimensional/vector_3d.hpp"
 

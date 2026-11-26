@@ -16,6 +16,7 @@
 #include <string>
 #include <cmath>
 #include <sstream>
+#include "math.hpp"
 
 #pragma once
 #ifndef ETL___STATICS_HPP
@@ -23,26 +24,6 @@
 
 namespace etl
 {
-
-    const double PI(3.14159);
-
-    constexpr double square(double x) noexcept { return std::pow(x, 2); }
-    
-    // convert the degrees to radians
-    constexpr double toRadians(double degrees) noexcept { return degrees * PI / 180.0; }
-    
-    // convert the randians to degrees
-    constexpr double todegrees(double radians) noexcept { return (radians * 180.0) / PI; }
-    
-    constexpr double CosineLaw(double A, double B, double angleDegrees) noexcept
-    {
-        double angleRad = toRadians(angleDegrees);
-        return sqrt(square(A) + square(B) - 2 * A * B * cos(angleRad));
-    }
-
-    constexpr double SineLawFindSide(double B, double angleA, double angleB) noexcept { return (B * sin(toRadians(angleA))) / sin(toRadians(angleB)); }
-    
-    constexpr double thataSineLaw(double Fr, double F, double Thata) noexcept { return todegrees(asin((F * sin(toRadians(Thata))) / Fr)); }
     
     /// @brief Class to handle Cartesian Vectors and Forces
     class vector

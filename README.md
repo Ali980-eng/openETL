@@ -1,12 +1,12 @@
-# metaCore 🚀
+# openETL: open extra template libraries 🚀
 
-`metaCore` is a comprehensive, low-level ecosystem and framework written in **C++**.
+`openETL` is a comprehensive, low-level ecosystem and framework written in **C++**.
 
 It is designed to serve as a robust foundational infrastructure that provides developers with advanced helper tools to streamline development, testing, and error management with minimal external runtime dependencies.
 
 ---
 
-![metaCore_Logo](documentation/MCLogo.png)
+![openETL logo](documentation/open_etl_logo.jpg)
 
 ## 🎯 Core Objectives
 

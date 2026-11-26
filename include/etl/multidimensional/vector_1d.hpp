@@ -6,8 +6,8 @@
 #include "cformat/types.h"
 
 #pragma once
-#ifndef ETL___MULTIDIMENSIONAL___VECTOR_HPP
-#define ETL___MULTIDIMENSIONAL___VECTOR_HPP
+#ifndef ETL___MULTIDIMENSIONAL___VECTOR_1D_HPP
+#define ETL___MULTIDIMENSIONAL___VECTOR_1D_HPP
 
 namespace etl
 {
@@ -19,7 +19,7 @@ namespace etl
      * @tparam T The type of elements stored in the list.
      */
     template <typename T>
-    class vector
+    class vector_1d
     {
     private:
         size_t max_size = 0; // Default size to -1 to indicate uninitialized
@@ -30,13 +30,13 @@ namespace etl
         /**
          * Default constructor for list
          */
-        vector() { list = {}; }
+        vector_1d() { list = {}; }
 
         /**
          * Constructor that initializes the list with an initializer list
          * @param init Initializer list to initialize the list
          */
-        vector(ocf::initList<T> init) : list(init)
+        vector_1d(ocf::initList<T> init) : list(init)
         {
             if (fixed_size)
             {
@@ -61,7 +61,7 @@ namespace etl
          * @param init Initializer list to initialize the list
          * @throws runtime_error if num is negative
          */
-        vector(int num, ocf::initList<T> init) : list(init)
+        vector_1d(int num, ocf::initList<T> init) : list(init)
         {
             if (num < 0)
                 throw std::runtime_error("size can not be negative");
@@ -70,19 +70,19 @@ namespace etl
         }
 
         /**
-         * @brief Constructs the object from a 2D vector.
+         * @brief Constructs the object from a 2D vector_1d.
          *
-         * Initializes the internal list with the provided 2D vector.
+         * Initializes the internal list with the provided 2D vector_1d.
          * Optionally checks against a fixed size if one is defined.
          *
-         * @param input2d Input 2D vector used to initialize the object.
+         * @param input2d Input 2D vector_1d used to initialize the object.
          * @param i Optional parameter (currently unused, defaults to 0).
          * @throws std::length_error if vec2d.size() exceeds max_size when max_size != -1.
          */
-        vector(const ocf::vec<ocf::vec<T>> &input2d, unsigned int i = 0)
+        vector_1d(const ocf::vec<ocf::vec<T>> &input2d, unsigned int i = 0)
         {
             if (input2d.size() > max_size && max_size != -1)
-                throw std::length_error("unmatched to the fixed size of the vector");
+                throw std::length_error("unmatched to the fixed size of the vector_1d");
             list = input2d;
         }
 
@@ -91,7 +91,7 @@ namespace etl
          * @param s Size of the list
          * @throws runtime_error if s is negative
          */
-        vector(size_t s)
+        vector_1d(size_t s)
         {
             if (static_cast<int>(s) < 0)
                 throw std::invalid_argument("size can not be negative");
@@ -104,17 +104,17 @@ namespace etl
          * @param s Size of the list
          * @throws runtime_error if s is negative
          * @note This constructor is provided for compatibility with the original code, but it is recommended to use the size_t version for better type safety.
-         * @deprecated Use vector(size_t s) instead for better type safety.
-         * @warning This constructor is deprecated and may be removed in future versions. Use vector(size_t s) instead.
+         * @deprecated Use vector_1d(size_t s) instead for better type safety.
+         * @warning This constructor is deprecated and may be removed in future versions. Use vector_1d(size_t s) instead.
          * @note The use of int for size is not recommended due to potential issues with negative values and type safety. Consider using size_t for size parameters to avoid these issues.
-         * @see vector(size_t s) for a safer alternative to this constructor.
+         * @see vector_1d(size_t s) for a safer alternative to this constructor.
          * @note The use of int for size parameters can lead to unexpected behavior if negative values are passed. Always ensure that the size parameter is non-negative when using this constructor.
-         * @note The fixed_size flag is set to true when using this constructor, indicating that the size of the vector is fixed and cannot be changed after construction. This may affect the behavior of other member functions that modify the size of the vector.
-         * @note If a negative value is passed to this constructor, a std::invalid_argument exception is thrown, indicating that the size cannot be negative. This ensures that the vector is always initialized with a valid size.
-         * @note The max_size member variable is set to the value of s, which represents the size of the vector. This value is used in other member functions to enforce the fixed size of the vector and to perform bounds checking when accessing elements.
+         * @note The fixed_size flag is set to true when using this constructor, indicating that the size of the vector_1d is fixed and cannot be changed after construction. This may affect the behavior of other member functions that modify the size of the vector_1d.
+         * @note If a negative value is passed to this constructor, a std::invalid_argument exception is thrown, indicating that the size cannot be negative. This ensures that the vector_1d is always initialized with a valid size.
+         * @note The max_size member variable is set to the value of s, which represents the size of the vector_1d. This value is used in other member functions to enforce the fixed size of the vector_1d and to perform bounds checking when accessing elements.
          * @note The use of int for size parameters is not recommended in modern C++ code due to potential issues with negative values and type safety. It is generally better to use size_t for size parameters to ensure that they are non-negative and to avoid potential overflow issues. Consider updating the code to use size_t for size parameters for improved safety and clarity.
          */
-        vector(int s)
+        vector_1d(int s)
         {
             if (s < 0)
                 throw std::invalid_argument("size can not be negative");
@@ -123,28 +123,28 @@ namespace etl
         }
 
         /**
-         * Copy constructor for vector
-         * @param other Another vector to copy from
+         * Copy constructor for vector_1d
+         * @param other Another vector_1d to copy from
          */
-        vector(const vector<T> &other) { list = other.list; }
+        vector_1d(const vector_1d<T> &other) { list = other.list; }
 
         /**
-         * Constructor that initializes the list with a vector
-         * @param NewList Vector to initialize the list
+         * Constructor that initializes the list with a vector_1d
+         * @param NewList vector_1d to initialize the list
          */
-        vector(const ocf::vec<T> &NewList) { list = NewList; }
+        vector_1d(const ocf::vec<T> &NewList) { list = NewList; }
 
         /**
-         * Constructor that initializes the list with a vector and a specified size
-         * @param NewList Vector to initialize the list
+         * Constructor that initializes the list with a vector_1d and a specified size
+         * @param NewList vector_1d to initialize the list
          * @param s Size of the list
          * @throws runtime_error if s is negative
          */
         void set(const ocf::vec<T> &NewList) noexcept { list = NewList; }
 
         /**
-         * Sets the list with a vector and a specified size
-         * @param NewList Vector to initialize the list
+         * Sets the list with a vector_1d and a specified size
+         * @param NewList vector_1d to initialize the list
          * @param s Size of the list
          * @throws runtime_error if s is negative
          */
@@ -183,21 +183,21 @@ namespace etl
         }
 
         /**
-         * Gets the current size of the vector
-         * @return The size of the vector
+         * Gets the current size of the vector_1d
+         * @return The size of the vector_1d
          */
         const ocf::vec<T> &get() const noexcept { return list; }
 
         /**
-         * Gets a copy of the current vector
-         * @return A copy of the vector
+         * Gets a copy of the current vector_1d
+         * @return A copy of the vector_1d
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
         ocf::vec<T> get_copy() const noexcept { return list; }
 
         /**
-         * Gets the size of the vector
-         * @return The size of the vector
+         * Gets the size of the vector_1d
+         * @return The size of the vector_1d
          */
         T at(int index) const noexcept
         {
@@ -244,8 +244,8 @@ namespace etl
         }
 
         /**
-         * Returns a reversed copy of the list as a vector
-         * @return A vector containing the elements of the list in reverse order
+         * Returns a reversed copy of the list as a vector_1d
+         * @return A vector_1d containing the elements of the list in reverse order
          * @throws runtime_error if the list is empty
          */
         ocf::vec<T> reverse() const
@@ -259,9 +259,9 @@ namespace etl
         }
 
         /**
-         * Returns a reversed copy of a portion of the list as a vector
+         * Returns a reversed copy of a portion of the list as a vector_1d
          * @param begin The starting index of the portion to reverse
-         * @return A vector containing the elements of the specified portion of the list in reverse order
+         * @return A vector_1d containing the elements of the specified portion of the list in reverse order
          * @throws runtime_error if the list is empty or if the begin index is out of range
          */
         ocf::vec<T> reverse(int begin) const
@@ -281,10 +281,10 @@ namespace etl
         }
 
         /**
-         * Returns a reversed copy of a portion of the list as a vector
+         * Returns a reversed copy of a portion of the list as a vector_1d
          * @param begin The starting index of the portion to reverse
          * @param end The ending index of the portion to reverse
-         * @return A vector containing the elements of the specified portion of the list in reverse order
+         * @return A vector_1d containing the elements of the specified portion of the list in reverse order
          * @throws runtime_error if the list is empty or if the begin or end index is out of range
          */
         ocf::vec<T> reverse(int begin, int end) const
@@ -335,21 +335,21 @@ namespace etl
         }
 
         /**
-         * @brief Calculates the average value of the elements in the vector.
+         * @brief Calculates the average value of the elements in the vector_1d.
          *
          * This function computes the arithmetic mean of the stored elements.
          * The calculation depends on the internal implementation of the container
          * and the helper functions (e.g., divide).
          *
-         * @return long double The average of all elements in the vector.
+         * @return long double The average of all elements in the vector_1d.
          *
-         * @throws std::invalid_argument if the vector is empty, since averaging
+         * @throws std::invalid_argument if the vector_1d is empty, since averaging
          *         an empty container is undefined.
          */
         long double average() const
         {
             if (list.empty())
-                throw std::invalid_argument("no average to an empty vector");
+                throw std::invalid_argument("no average to an empty vector_1d");
             return 1 / divide(list.size());
         }
 
@@ -593,14 +593,14 @@ namespace etl
         bool empty() const noexcept { return list.empty(); }
 
         /**
-         * @brief Checks if the vector has a fixed size defined at construction.
+         * @brief Checks if the vector_1d has a fixed size defined at construction.
          *
          * This function returns whether the container enforces a fixed size
          * (i.e., cannot grow or shrink dynamically). The information is taken
          * from the internal @c fixed_size flag.
          *
-         * @return true  If the vector is fixed in size.
-         * @return false If the vector is resizable.
+         * @return true  If the vector_1d is fixed in size.
+         * @return false If the vector_1d is resizable.
          *
          * @note This function is @c constexpr and @c noexcept, meaning it can
          *       be evaluated at compile-time (if context allows) and guarantees
@@ -673,20 +673,20 @@ namespace etl
         auto end() noexcept { return list.end(); }
 
         /**
-         * @brief Overloads the stream insertion operator to print the contents of a vector.
+         * @brief Overloads the stream insertion operator to print the contents of a vector_1d.
          *
-         * This friend function allows a vector of type T to be output to an std::ostream
-         * in a formatted manner. It prints "vector: " followed by the elements of the vector,
+         * This friend function allows a vector_1d of type T to be output to an std::ostream
+         * in a formatted manner. It prints "vector_1d: " followed by the elements of the vector_1d,
          * enclosed in square brackets and separated by spaces.
          *
-         * @tparam T The type of elements stored in the vector.
-         * @param os The output stream to which the vector will be written.
-         * @param list The vector to be printed.
-         * @return Reference to the output stream after writing the vector.
+         * @tparam T The type of elements stored in the vector_1d.
+         * @param os The output stream to which the vector_1d will be written.
+         * @param list The vector_1d to be printed.
+         * @return Reference to the output stream after writing the vector_1d.
          */
-        friend std::ostream &operator<<(std::ostream &os, const vector<T> &list)
+        friend std::ostream &operator<<(std::ostream &os, const vector_1d<T> &list)
         {
-            os << "vector: ";
+            os << "vector_1d: ";
             for (const auto &elem : list)
             {
                 if (list.begin() == elem)
@@ -700,15 +700,15 @@ namespace etl
         }
 
         /**
-         * Assignment operator for vector
-         * @param input Vector to assign to the vector
-         * @post Replaces the current vector with the input vector
+         * Assignment operator for vector_1d
+         * @param input vector_1d to assign to the vector_1d
+         * @post Replaces the current vector_1d with the input vector_1d
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
         void operator=(const ocf::vec<T> &input)
         {
             if (input.size() > max_size && max_size != -1)
-                throw std::runtime_error("List size limit reached, cannot assign vector");
+                throw std::runtime_error("List size limit reached, cannot assign vector_1d");
             if (vec.empty())
                 list = {};
             list = vec;
@@ -716,8 +716,8 @@ namespace etl
 
         /**
          * Equality operator for VecList
-         * @param input Vector to compare with the list
-         * @return True if the list is equal to the vector, false otherwise
+         * @param input vector_1d to compare with the list
+         * @return True if the list is equal to the vector_1d, false otherwise
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
         bool operator==(const ocf::vec<T> &input) const noexcept
@@ -753,9 +753,9 @@ namespace etl
         }
 
         /**
-         * Adds a vector to the list
-         * @param input Vector to add
-         * @post Adds the vector to the list
+         * Adds a vector_1d to the list
+         * @param input vector_1d to add
+         * @post Adds the vector_1d to the list
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
         void operator+(const ocf::vec<T> &input)
@@ -772,7 +772,7 @@ namespace etl
             else if (temp.size() > input.size())
             {
                 if (static_cast<int>(temp.size()) > max_size && max_size != -1)
-                    throw std::runtime_error("List size limit reached, cannot add vector");
+                    throw std::runtime_error("List size limit reached, cannot add vector_1d");
                 for (size_t i = 0; i < input.size(); i++)
                     list.push_back(temp[i] + input[i]);
                 for (size_t j = input.size(); j < temp.size(); j++)
@@ -781,7 +781,7 @@ namespace etl
             else
             {
                 if (static_cast<int>(input.size()) > max_size && max_size != -1)
-                    throw std::runtime_error("List size limit reached, cannot add vector");
+                    throw std::runtime_error("List size limit reached, cannot add vector_1d");
                 for (size_t i = 0; i < temp.size(); i++)
                     list.push_back(temp[i] + input[i]);
                 for (size_t j = temp.size(); j < input.size(); j++)
@@ -806,9 +806,9 @@ namespace etl
         }
 
         /**
-         * Subtracts a vector from the list
-         * @param input Vector to subtract
-         * @post Subtracts the vector from the list
+         * Subtracts a vector_1d from the list
+         * @param input vector_1d to subtract
+         * @post Subtracts the vector_1d from the list
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
         void operator-(const ocf::vec<T> &input)
@@ -825,7 +825,7 @@ namespace etl
             else if (temp.size() > input.size())
             {
                 if (static_cast<int>(temp.size()) > max_size && max_size != -1)
-                    throw std::runtime_error("List size limit reached, cannot subtract vector");
+                    throw std::runtime_error("List size limit reached, cannot subtract vector_1d");
                 for (size_t i = 0; i < input.size(); i++)
                     list.push_back(temp[i] - input[i]);
                 for (size_t j = input.size(); j < temp.size(); j++)
@@ -834,7 +834,7 @@ namespace etl
             else
             {
                 if (static_cast<int>(input.size()) > max_size && max_size != -1)
-                    throw std::runtime_error("List size limit reached, cannot subtract vector");
+                    throw std::runtime_error("List size limit reached, cannot subtract vector_1d");
                 for (size_t i = 0; i < temp.size(); i++)
                     list.push_back(temp[i] - input[i]);
                 for (size_t j = temp.size(); j < input.size(); j++)
@@ -892,9 +892,9 @@ namespace etl
         /**
          * Destructor for VecList
          */
-        ~vector() = default;
+        ~vector_1d() = default;
     };
 
 }
 
-#endif // ETL___MULTIDIMENSIONAL___VECTOR_HPP
+#endif // ETL___MULTIDIMENSIONAL___VECTOR_1D_HPP

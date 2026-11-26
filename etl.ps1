@@ -37,7 +37,7 @@ param(
 )
 
 # ===================== Global Settings =====================
-$script:Version = "beta 0.3.3"
+$script:Version = "beta 0.3.4"
 $script:LicenseFile = Join-Path -Path $PSScriptRoot -ChildPath "LICENSE"
 $script:HelpRoot = "help"
 $script:briefFile = "documentation/brief.txt"

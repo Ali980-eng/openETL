@@ -16,11 +16,12 @@
 #ifndef ETL___TERNARY_HPP
 #define ETL___TERNARY_HPP
 
-const int unknown = 2;
+
 /// @brief A class to represent ternary logic values: true, false, and unknown.
 /// The class provides methods for setting, getting, and manipulating ternary logic values.
 namespace etl
 {
+    const int unknown = 2;
     /**
      * @class ternary
      * @brief A class to represent ternary logic values: true, false, and unknown
