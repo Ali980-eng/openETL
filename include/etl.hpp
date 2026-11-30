@@ -32,15 +32,16 @@ namespace etl
         private:
             ocf::que<warning> ordered_warnings;
 
-    }
+    };
+
     void echo(const error& e) noexcept {
         std::cout << e;
         std::exit(EXIT_FAILURE);
     }
 
-    void echo(const warning& w) noexcept {
+    /*void echo(const warning& w) noexcept {
         std::cout << w;
         ordered_warnings.push(w);
-    }
+    }*/
 }
 #endif // ETL_HPP

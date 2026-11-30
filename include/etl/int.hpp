@@ -16,6 +16,8 @@
 
 #include "int/int128_t.hpp"
 #include "int/uint128_t.hpp"
+#include "int/int256_t.hpp"
+#include "int/uint256_t.hpp"
 #include "cformat/types.h"
 
 namespace etl

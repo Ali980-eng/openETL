@@ -1,66 +1,66 @@
-# Compiler settings
-CC      := gcc
-CXX     := g++
-CFLAGS  := -I.
-CXXFLAGS:= -I.
-CSTD := -I/C/msys64/ucrt64/include
-CXXSTD := -I/C/msys64/ucrt64/include/c++/15.2.0
+CXX ?= g++
+CPPFLAGS += -Iinclude -I.
+CXXFLAGS ?= -std=c++20 -Wall -Wextra -pedantic
+LDFLAGS ?=
+LDLIBS ?=
 
-# Output files
-LITE_EXAMPLE_OUT  := output/example/lite
-LITE_TEST_OUT  := output/test/lite
+BUILD_DIR ?= build
+CPPCHECK ?= cppcheck
+DOXYGEN ?= doxygen
 
-# Source files
-LITE_EXAMPLE_SRC := example/lite/*.cpp
-LITE_TEST_SRC  := test/lite/*.cpp
+ifeq ($(OS),Windows_NT)
+MKDIR_P = if not exist "$@" mkdir "$@"
+REMOVE_BUILD_DIR = if exist "$(BUILD_DIR)" rmdir /S /Q "$(BUILD_DIR)"
+else
+MKDIR_P = mkdir -p "$@"
+REMOVE_BUILD_DIR = rm -rf "$(BUILD_DIR)"
+endif
 
-# Static analysis targets
-LITE_HEADERS     := include/meta/lite/*.hpp
-ADVA_HEADERS := include/meta/adva/*.hpp
-META_HEADERS := include
+TEST_SOURCES := $(wildcard test/*.cpp)
+EXAMPLE_SOURCES := $(wildcard example/*.cpp)
+TEST_BINS := $(patsubst test/%.cpp,$(BUILD_DIR)/tests/%,$(TEST_SOURCES))
+EXAMPLE_BINS := $(patsubst example/%.cpp,$(BUILD_DIR)/examples/%,$(EXAMPLE_SOURCES))
 
-.PHONY: help \
-        bitUtilitys-check cgen-check lite-check static-check \
-        cgen-examples lite-examples cgen-tests lite-tests compile-tests run-tests
+.PHONY: all tests test examples run-examples static-check docs clean help
 
-# --------------------------------------------------
-# Static analysis
-# --------------------------------------------------
+all: tests
 
-lite-check:
-	cppcheck $(CSTD) $(CXXSTD) -I. --std=c++20 --enable=all $(LITE_HEADERS)
+tests: $(TEST_BINS)
+
+test: tests
+	@$(foreach binary,$(TEST_BINS),$(binary) && ) echo "All tests passed"
+
+examples: $(EXAMPLE_BINS)
+
+run-examples: examples
+	@$(foreach binary,$(EXAMPLE_BINS),$(binary) && ) echo "All examples finished"
+
+$(BUILD_DIR)/tests/%: test/%.cpp | $(BUILD_DIR)/tests
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDFLAGS) $(LDLIBS) -o $@
+
+$(BUILD_DIR)/examples/%: example/%.cpp | $(BUILD_DIR)/examples
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDFLAGS) $(LDLIBS) -o $@
+
+$(BUILD_DIR)/tests $(BUILD_DIR)/examples:
+	$(MKDIR_P)
 
 static-check:
-	cppcheck $(CSTD) $(CXXSTD) -I. --std=c++20 --enable=all $(BITUTILS_HEADERS)
-	cppcheck $(CSTD) $(CXXSTD) -I. --std=c++20 --enable=all $(CGEN_HEADERS)
-	cppcheck $(CSTD) $(CXXSTD) -I. --std=c++20 --enable=all $(LITE_HEADERS)
+	$(CPPCHECK) --std=c++20 --enable=warning,style,performance,portability \
+		--error-exitcode=1 -I include include/etl.hpp include/etl test example
 
-# --------------------------------------------------
-# Tests
-# --------------------------------------------------
+docs:
+	$(DOXYGEN) Doxyfile
 
-compile-tests:
-	$(CXX) $(CXXFLAGS) $(LITE_TEST_SRC) -o $(LITE_TEST_OUT)
-
-compile-examples:
-	$(CXX) $(CXXFLAGS) $(LITE_EXAMPLE_SRC) -o $(LITE_EXAMPLE_OUT)
-
-run-tests:
-	./$(LITE_TEST_OUT)
-
-run-examples:
-	./$(LITE_EXAMPLE_OUT)
-
-# --------------------------------------------------
-# Help
-# --------------------------------------------------
+clean:
+	$(REMOVE_BUILD_DIR)
 
 help:
 	@echo "Available targets:"
-	@echo ""
-	@echo "  static-check      : Run cppcheck on all project headers"
-	@echo ""
-	@echo "  compile-tests     : Compile all test programs"
-	@echo "  compile-examples  : Compile all example programs"
-	@echo "  run-tests         : Run all compiled tests"
-	@echo "  run-examples      : Run all compiled examples"
+	@echo "  all           Build all test programs (default)"
+	@echo "  tests         Build all test programs"
+	@echo "  test          Build and run all test programs"
+	@echo "  examples      Build all example programs"
+	@echo "  run-examples  Build and run all example programs"
+	@echo "  static-check  Run cppcheck on headers, tests, and examples"
+	@echo "  docs          Generate the Doxygen documentation"
+	@echo "  clean         Remove generated build files"
