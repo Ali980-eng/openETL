@@ -1,5 +1,5 @@
 #include <string>
-#include "cformat/structure.h"
+ 
 
 #pragma once
 #ifndef ETL___STRING___STR_F_HPP
@@ -27,7 +27,7 @@ namespace etl
             length = len;
         }
 
-        str_f(const ocf::str &s) : length(0)
+        str_f(const std::string &s) : length(0)
         {
             size_t len = s.length();
             if (len >= fixSize)
@@ -56,7 +56,7 @@ namespace etl
 
         const char *c_str() const noexcept { return string; }
 
-        ocf::str cxx_str() const { return ocf::str(string); }
+        std::string cxx_str() const { return std::string(string); }
 
         size_t size() const noexcept { return length; }
 
@@ -125,7 +125,7 @@ namespace etl
             other.length = tempLength;
         }
 
-        void xchg(ocf::str &other) noexcept
+        void xchg(std::string &other) noexcept
         {
             char temp[fixSize];
             size_t tempLength = length;

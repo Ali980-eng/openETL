@@ -32,10 +32,6 @@
 #include <algorithm>
 #include <stdexcept>
 
-#include "cformat/structure.h"
-#include "cformat/types.h"
-
-
 #pragma once
 #ifndef ETL___IO_HPP
 #define ETL___IO_HPP
@@ -50,7 +46,7 @@ namespace etl {
          */
         inline void newLines(size_t num = 1) noexcept
         {
-            for(iter_less(i, num))
+            for(size_t i = 0; i < num; i++)
                 std::cout << '\n';
         }
 
@@ -61,7 +57,7 @@ namespace etl {
          */
         inline void separator(size_t length, char ch = '-') noexcept
         {
-            for(iter_less(i, length))
+            for(size_t i = 0; i < length; i++)
                 std::cout << ch;
             std::cout << '\n';
         }
@@ -75,7 +71,7 @@ namespace etl {
          */
         inline void separators(size_t numsep, size_t length, char ch) noexcept
         {
-            for (iter_less(i, numsep))
+            for (size_t i = 0; i < numsep; i++)
                 separator(length, ch);
         }
 
@@ -138,7 +134,7 @@ namespace etl {
          * @return T The user input.
          */
         template <typename T>
-        inline T input(const ocf::str &output)
+        inline T input(const std::string &output)
         {
             T var;
             std::cout << output;
@@ -151,12 +147,12 @@ namespace etl {
          * @tparam T Type of the input variable.
          * @param output The prompt message to display.
          * @param size The number of elements in the vector.
-         * @return ocf::vec<T> The user input vector.
+         * @return  std::vector<T> The user input vector.
          */
         template <typename T>
-        ocf::vec<T>& input(const ocf::str &output, size_t size)
+         std::vector<T>& input(const std::string &output, size_t size)
         {
-            ocf::vec<T> input;
+             std::vector<T> input;
             T var;
             std::cout << output << " {";
             for (size_t i = 0; i < size; i++)
@@ -179,14 +175,14 @@ namespace etl {
          * @throws std::invalid_argument if rows or cols is less than or equal to zero
          */
         template <typename T>
-        ocf::vec<ocf::vec<T>> input_2d(const ocf::str &output, size_t rows, size_t cols)
+         std::vector< std::vector<T>> input_2d(const std::string &output, size_t rows, size_t cols)
         {
-            ocf::vec<ocf::vec<T>> vec2d;
+             std::vector< std::vector<T>> vec2d;
             T var;
             std::cout << output << "{\n";
             for (size_t i = 0; i < rows; i++)
             {
-                ocf::vec<T> row;
+                 std::vector<T> row;
                 for (size_t j = 0; j < cols; j++)
                 {
                     if(j == 0) std::cout << "\t{";
@@ -212,18 +208,18 @@ namespace etl {
          * @throws std::invalid_argument if any dimension is less than or equal to zero.
          */
         template <typename T>
-        ocf::vec<ocf::vec<ocf::vec<T>>> input_3d(const ocf::str &output, size_t x, size_t y, size_t z)
+         std::vector< std::vector< std::vector<T>>> input_3d(const std::string &output, size_t x, size_t y, size_t z)
         {
-            ocf::vec<ocf::vec<ocf::vec<T>>> vec3d;
+             std::vector< std::vector< std::vector<T>>> vec3d;
             T var;
             std::cout << output << "{\n";
             for (size_t i = 0; i < x; i++)
             {
-                ocf::vec<ocf::vec<T>> layer;
+                 std::vector< std::vector<T>> layer;
                 for (size_t j = 0; j < y; j++)
                 {
                     if(j == 0) std::cout << "\t{\n";
-                    ocf::vec<T> row;
+                     std::vector<T> row;
                     for (size_t k = 0; k < z; k++)
                     {
                         if(k == 0) std::cout << "\t\t{";
@@ -247,7 +243,7 @@ namespace etl {
          */
         inline void tabs(size_t num = 1) noexcept
         {
-            for (iter_less(i, num))
+            for (size_t i = 0; i < num; i++)
                 std::cout << '\t';
         }
 
@@ -276,8 +272,8 @@ namespace etl {
             << '\n';
         }
 
-        void print_test(const ocf::str& name,
-            const ocf::str& description,
+        void print_test(const std::string& name,
+            const std::string& description,
             bool result, size_t testNum,
             size_t whiteSpace = 2,
             size_t seplen = 25,
@@ -303,7 +299,7 @@ namespace etl {
          * @param input The vector to print.
          */
         template <typename T>
-        void print(const ocf::vec<T> &input) noexcept
+        void print(const  std::vector<T> &input) noexcept
         {
             if (input.empty())
                 std::cout << "[]";
@@ -334,7 +330,7 @@ namespace etl {
          * @note The function is marked noexcept and does not throw exceptions.
          */
         template <typename T>
-        void println(const ocf::vec<T> &output) noexcept
+        void println(const  std::vector<T> &output) noexcept
         {
             if (output.empty())
             {
@@ -362,7 +358,7 @@ namespace etl {
          * @param output The 2D vector to be printed.
          */
         template <typename T>
-        void print(const ocf::vec<ocf::vec<T>> &output) noexcept
+        void print(const  std::vector< std::vector<T>> &output) noexcept
         {
             if (output.empty())
             {
@@ -397,7 +393,7 @@ namespace etl {
          * @param output The 2D vector to be printed.
          */
         template <typename T>
-        void println(const ocf::vec<ocf::vec<T>> &output) noexcept
+        void println(const  std::vector< std::vector<T>> &output) noexcept
         {
             if (output.empty())
             {
@@ -430,13 +426,13 @@ namespace etl {
          * @tparam T The type of the elements stored in the innermost vectors.
          * @note The function is marked noexcept and does not throw exceptions.
          * @example
-         * ocf::vec<ocf::vec<ocf::vec<int>>> vec3d = {
+         *  std::vector< std::vector< std::vector<int>>> vec3d = {
          *     {{1, 2}, {3, 4}},
          *     {{5, 6}, {7, 8}}
          * };
          */
         template <typename T>
-        void print(const ocf::vec<ocf::vec<ocf::vec<T>>> &output) noexcept
+        void print(const  std::vector< std::vector< std::vector<T>>> &output) noexcept
         {
             if (output.empty())
             {
@@ -476,13 +472,13 @@ namespace etl {
          * @tparam T The type of the elements stored in the innermost vectors.
          * @note The function is marked noexcept and does not throw exceptions.
          * @example
-         * ocf::vec<ocf::vec<ocf::vec<int>>> vec3d = {
+         *  std::vector< std::vector< std::vector<int>>> vec3d = {
          *     {{1, 2}, {3, 4}},
          *     {{5, 6}, {7, 8}}
          * };
          */
         template <typename T>
-        void println(const ocf::vec<ocf::vec<ocf::vec<T>>> &output) noexcept
+        void println(const  std::vector< std::vector< std::vector<T>>> &output) noexcept
         {
             if (output.empty())
             {
@@ -521,7 +517,7 @@ namespace etl {
          */
         template <typename T>
         inline void print_test(size_t testNum,
-            const ocf::vec<T> &input) noexcept
+            const  std::vector<T> &input) noexcept
         {
             print_test(testNum);
             print<T>(input);
@@ -534,14 +530,14 @@ namespace etl {
          * @param input The 2D vector to test and print.
          * @note This function throws an exception if the input vector is empty.
          * @example
-         * ocf::vec<ocf::vec<int>> vec2d = {
+         *  std::vector< std::vector<int>> vec2d = {
          *    {1, 2},
          *    {3, 4}
          * };
          */
         template <typename T>
         inline void print_test(size_t testNum,
-            const ocf::vec<ocf::vec<T>> &input) noexcept
+            const  std::vector< std::vector<T>> &input) noexcept
         {
             print_test(testNum);
             print<T>(input);
@@ -554,14 +550,14 @@ namespace etl {
          * @param input The 3D vector to test and print.
          * @note This function throws an exception if the input vector is empty.
          * @example
-         * ocf::vec<ocf::vec<ocf::vec<int>>> vec3d = {
+         *  std::vector< std::vector< std::vector<int>>> vec3d = {
          *    {{1, 2}, {3, 4}},
          *    {{5, 6}, {7, 8}}
          * };
          */
         template <typename T>
         inline void print_test(size_t testNum,
-            const ocf::vec<ocf::vec<ocf::vec<T>>> &input) noexcept
+            const  std::vector< std::vector< std::vector<T>>> &input) noexcept
         {
             print_test(testNum);
             print<T>(input);
@@ -570,10 +566,10 @@ namespace etl {
         /**
          * @brief Prints characters of a string individually starting from a given
          * index.
-         * @param input ocf::str The string to print.
+         * @param input std::string The string to print.
          * @param index Starting index (default = 0). If out of range, starts from 0.
          */
-        inline void print_char_str(const ocf::str &input, size_t index) noexcept
+        inline void print_char_str(const std::string &input, size_t index) noexcept
         {
             if (index >= input.length())
                 index = 0;
@@ -586,7 +582,7 @@ namespace etl {
          * @brief Prints a decorated category title.
          * @param category The category title to print.
          */
-        inline void print_category(const ocf::str &category) noexcept
+        inline void print_category(const std::string &category) noexcept
         {
             separator(2 * category.length());
             tabs(category.length() / 10);
@@ -622,7 +618,7 @@ namespace etl {
          * ====================
          */
         inline void print_category(
-            const ocf::str &category_s,
+            const std::string &category_s,
             size_t tabs_num, size_t seplen,
             char sepch) noexcept
         {
@@ -641,7 +637,7 @@ namespace etl {
          */
         template<typename T>
         inline void print_if(
-            ocf::func<bool(T)> Fp, 
+            std::function<bool(T)> Fp, 
             const T& data) noexcept { if(Fp(data)) print(data); }
 
         /**
@@ -653,7 +649,7 @@ namespace etl {
          */
         template<typename T>
         inline void println_if(
-            ocf::func<bool(T)> Fp,
+            std::function<bool(T)> Fp,
             const T& data) noexcept { if(Fp(data)) println(data); }
 
         template<typename T>

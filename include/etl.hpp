@@ -19,6 +19,7 @@
 #include "etl/ternary.hpp"
 #include "etl/test.hpp"
 #include "etl/token.hpp"
+#include "etl/triple.hpp"
 #include "etl/types.hpp"
 #include "etl/warning.hpp"
 
@@ -27,6 +28,7 @@
 #define ETL_HPP
 namespace etl
 {
+    using pixel = triple_t<uint8_t>;
     template <bool enableTesting = false, bool enableBenchmarking = false>
     class system {
         private:

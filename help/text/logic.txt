@@ -4,13 +4,13 @@ handle different number bases such as binary, hexadecimal, octal,
 two-out-of-four (BCD), excess three, gray code, ASCII representation, 
 error detecting codes with even parity checking in a non-standard base 
 system. It also includes conversion methods between these representations 
-and some basic input validation for binary strings using the `ocf::str` 
+and some basic input validation for binary strings using the `std::string` 
 class from OpenMSL's custom string library. However, there are several 
 areas of improvement that can be made to enhance readability, 
 maintainability, and potentially performance:
 
 1. **C++ Standard Library Usage**: Instead of using a non-standard 
-'ocf::str', it is better to use the standard `std::string` from 
+'std::string', it is better to use the standard `std::string` from 
 `<sstream>` for string manipulations since we are dealing with C++, which 
 has powerful built-in functionalities that can simplify and optimize some 
 operations.

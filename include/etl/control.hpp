@@ -4,15 +4,15 @@
  *
  * Integral and derivative controllers keep state between successive calls to
  * @c compute(time), so sample times must be strictly increasing. Computed
- * results are retained in an @c ocf::hash_map. The @c ocf::func and
- * @c ocf::hash_map names are aliases for standard C++ types.
+ * results are retained in an @c std::unordered_map. The @c std::function and
+ * @c std::unordered_map names are aliases for standard C++ types.
  * @author Ali Lafi
  * @date 2024-06
  */
 
 #include "bfs.hpp"
-#include "cformat/structure.h"
-#include "cformat/types.h"
+ 
+ 
 #include <cmath>
 #include <functional>
 #include <stdexcept>
@@ -27,7 +27,7 @@ namespace etl
     namespace detail
     {
         inline void validate_controller_sample(
-            const ocf::func<double(double)> &input_function,
+            const std::function<double(double)> &input_function,
             double time)
         {
             if (!std::isfinite(time))
@@ -82,8 +82,8 @@ namespace etl
     private:
         double kp = 0.0;
         double setpoint = 0.0;
-        ocf::func<double(double)> input_function;
-        ocf::hash_map<double, double> output_values;
+        std::function<double(double)> input_function;
+        std::unordered_map<double, double> output_values;
 
     public:
         p_controller() noexcept : 
@@ -98,13 +98,13 @@ namespace etl
         output_values(other.output_values) {}
         
         p_controller(double Kp, double Setpoint,
-        ocf::func<double(double)> InputFunction) :
+        std::function<double(double)> InputFunction) :
         kp(Kp), 
         setpoint(Setpoint),
         input_function(std::move(InputFunction)) {}
         
         /// @brief Reset controller parameters and recorded outputs.
-        inline procedure(reset) noexcept
+        inline void reset() noexcept
         {
             kp = 0.0;
             setpoint = 0.0;
@@ -113,7 +113,7 @@ namespace etl
         }
         
         /// @brief Replace the input function.
-        inline void reset_input_function(ocf::func<double(double)> InputFunction) { input_function = std::move(InputFunction); }
+        inline void reset_input_function(std::function<double(double)> InputFunction) { input_function = std::move(InputFunction); }
         
         /// @brief Replace the proportional gain.
         inline void reset_kp(double Kp) noexcept { kp = Kp; }
@@ -125,7 +125,7 @@ namespace etl
         inline void set(
             double Kp, 
             double Setpoint,
-            ocf::func<double(double)> InputFunction)
+            std::function<double(double)> InputFunction)
         {
             kp = Kp;
             setpoint = Setpoint;
@@ -139,7 +139,7 @@ namespace etl
         inline constexpr double get_setpoint() const noexcept { return setpoint; }
 
         /// @return The input function.
-        inline const ocf::func<double(double)> &get_input_function() const noexcept { return input_function; }
+        inline const std::function<double(double)> &get_input_function() const noexcept { return input_function; }
         
         /**
          * @brief Compute and record the proportional output at @p time.
@@ -169,7 +169,7 @@ namespace etl
         }
 
         /// @return Recorded outputs keyed by sample time.
-        inline const ocf::hash_map<double, double> &get_output_values() const noexcept { return output_values; }
+        inline const std::unordered_map<double, double> &get_output_values() const noexcept { return output_values; }
 
         /// @brief Reserve buckets for a known number of output samples.
         inline void reserve_output_values(std::size_t capacity) { output_values.reserve(capacity); }
@@ -188,7 +188,7 @@ namespace etl
         
         inline bool operator!=(const p_controller &other) const { return !(*this == other); }
         
-        inline void operator=(ocf::func<double(double)> InputFunction) { input_function = std::move(InputFunction); }
+        inline void operator=(std::function<double(double)> InputFunction) { input_function = std::move(InputFunction); }
         
         inline void operator=(const p_controller &other)
         {
@@ -230,8 +230,8 @@ namespace etl
     private:
         double ki = 0.0;
         double setpoint = 0.0;
-        ocf::func<double(double)> input_function;
-        ocf::hash_map<double, double> output_values;
+        std::function<double(double)> input_function;
+        std::unordered_map<double, double> output_values;
         double accumulated_error = 0.0;
         double previous_error = 0.0;
         double previous_time = 0.0;
@@ -262,13 +262,13 @@ namespace etl
         has_previous_sample(other.has_previous_sample) {}
 
         i_controller(double Ki, double Setpoint,
-        ocf::func<double(double)> InputFunction) :
+        std::function<double(double)> InputFunction) :
         ki(Ki), 
         setpoint(Setpoint),
         input_function(std::move(InputFunction)) {}
 
         /// @brief Reset parameters, integration state, and recorded outputs.
-        inline procedure(reset) noexcept
+        inline void reset() noexcept
         {
             ki = 0.0;
             setpoint = 0.0;
@@ -278,7 +278,7 @@ namespace etl
         }
 
         /// @brief Replace the input function and restart integration.
-        inline void reset_input_function(ocf::func<double(double)> InputFunction)
+        inline void reset_input_function(std::function<double(double)> InputFunction)
         {
             input_function = std::move(InputFunction);
             reset_integral_state();
@@ -303,7 +303,7 @@ namespace etl
 
         /// @brief Set all controller parameters and restart integration.
         inline void set(double Ki, double Setpoint,
-            ocf::func<double(double)> InputFunction)
+            std::function<double(double)> InputFunction)
         {
             ki = Ki;
             setpoint = Setpoint;
@@ -315,7 +315,7 @@ namespace etl
         inline constexpr double get_setpoint() const noexcept { return setpoint; }
         
         /// @return The input function.
-        inline const ocf::func<double(double)> &get_input_function() const noexcept { return input_function; }
+        inline const std::function<double(double)> &get_input_function() const noexcept { return input_function; }
 
         /**
          * @brief Integrate the process error through @p time and record output.
@@ -357,7 +357,7 @@ namespace etl
         }
 
         /// @return Recorded outputs keyed by sample time.
-        inline const ocf::hash_map<double, double> &get_output_values() const noexcept { return output_values; }
+        inline const std::unordered_map<double, double> &get_output_values() const noexcept { return output_values; }
 
         /// @brief Reserve buckets for a known number of output samples.
         inline void reserve_output_values(std::size_t capacity) { output_values.reserve(capacity); }
@@ -374,7 +374,7 @@ namespace etl
                    (output_values.empty());
         }
 
-        inline void operator=(ocf::func<double(double)> InputFunction)
+        inline void operator=(std::function<double(double)> InputFunction)
         {
             reset_input_function(std::move(InputFunction));
         }
@@ -433,8 +433,8 @@ namespace etl
     private:
         double kd = 0.0;
         double setpoint = 0.0;
-        ocf::func<double(double)> input_function;
-        ocf::hash_map<double, double> output_values;
+        std::function<double(double)> input_function;
+        std::unordered_map<double, double> output_values;
         double previous_input = 0.0;
         double previous_time = 0.0;
         bool has_previous_sample = false;
@@ -447,7 +447,7 @@ namespace etl
         }
 
     protected:
-        double Derivate(ocf::func<double(double)> f, double x, double h)
+        double Derivate(std::function<double(double)> f, double x, double h)
         {
             if (!f)
                 throw std::logic_error("Derivative input function is not set");
@@ -472,14 +472,14 @@ namespace etl
         has_previous_sample(other.has_previous_sample) {}
         
         d_controller(double Kd, double Setpoint,
-        ocf::func<double(double)> InputFunction) :
+        std::function<double(double)> InputFunction) :
         kd(Kd), 
         setpoint(Setpoint),
         input_function(std::move(InputFunction)) {}
         
         /// @brief Set all controller parameters and restart derivative state.
         inline void set(double Kd, double Setpoint,
-            ocf::func<double(double)> InputFunction)
+            std::function<double(double)> InputFunction)
         {
             kd = Kd;
             setpoint = Setpoint;
@@ -494,10 +494,10 @@ namespace etl
         inline constexpr double get_setpoint() const noexcept { return setpoint; }
         
         /// @return The input function.
-        inline const ocf::func<double(double)> &get_input_function() const noexcept { return input_function; }
+        inline const std::function<double(double)> &get_input_function() const noexcept { return input_function; }
         
         /// @brief Reset parameters, derivative state, and recorded outputs.
-        inline procedure(reset) noexcept
+        inline void reset() noexcept
         {
             kd = 0.0;
             setpoint = 0.0;
@@ -521,7 +521,7 @@ namespace etl
         }
         
         /// @brief Replace the input function and restart derivative state.
-        inline void reset_input_function(ocf::func<double(double)> InputFunction)
+        inline void reset_input_function(std::function<double(double)> InputFunction)
         {
             input_function = std::move(InputFunction);
             reset_derivative_state();
@@ -566,7 +566,7 @@ namespace etl
         }
 
         /// @return Recorded outputs keyed by sample time.
-        inline const ocf::hash_map<double, double> &get_output_values() const noexcept { return output_values; }
+        inline const std::unordered_map<double, double> &get_output_values() const noexcept { return output_values; }
 
         /// @brief Reserve buckets for a known number of output samples.
         inline void reserve_output_values(std::size_t capacity) { output_values.reserve(capacity); }
@@ -583,7 +583,7 @@ namespace etl
                    (output_values.empty());
         }
 
-        inline void operator=(ocf::func<double(double)> InputFunction)
+        inline void operator=(std::function<double(double)> InputFunction)
         {
             reset_input_function(std::move(InputFunction));
         }
@@ -713,7 +713,7 @@ namespace etl
         inline const etl::d_controller &derivative() const noexcept { return d_controller; }
         
         /// @brief Reset the state form and all component controllers.
-        inline procedure(reset) noexcept
+        inline void reset() noexcept
         {
             state_form.reset_all();
             p_controller.reset();

@@ -12,8 +12,8 @@
 #include <algorithm>
 #include <string>
 #include <stdexcept>
-#include "cformat/structure.h"
-#include "cformat/types.h"
+ 
+ 
 
 #pragma once
 #ifndef ETL___dLd_HPP
@@ -28,16 +28,16 @@ namespace etl
     {
     private:
         double dataSize;
-        ocf::str dataType;
+        std::string dataType;
 
     public:
         data() noexcept : dataSize(0), dataType("bits") {}
         data(double d) noexcept : dataSize(d) {}
-        data(const ocf::str &dt) noexcept : dataType(dt) {}
+        data(const std::string &dt) noexcept : dataType(dt) {}
         data(const data &other) noexcept : dataSize(other.dataSize), dataType(other.dataType) {}
-        data(double d, const ocf::str &dt) noexcept : dataSize(d), dataType(dt) {}
+        data(double d, const std::string &dt) noexcept : dataSize(d), dataType(dt) {}
         
-        void set_values(double d, const ocf::str &dt) noexcept
+        void set_values(double d, const std::string &dt) noexcept
         {
             dataSize = d;
             dataType = dt;
@@ -45,17 +45,17 @@ namespace etl
         
         void data_dictionary(char ch = '?') noexcept
         {
-            std::cout << "1-Bit = 0 OR 1" << newl;
-            std::cout << "1-Nibble = 4-Bits" << newl;
-            std::cout << "1-Byte = 8-Bits = 2-Nibble" << newl;
-            std::cout << "1-word = 2-Byte = 4-Nibble = 16-Bits" << newl;
-            std::cout << "1-killo = 2^10" << newl;
-            std::cout << "1-Mega = 2^20" << newl;
-            std::cout << "1-Giga = 2^30" << newl;
-            std::cout << "1-Tira = 2^40" << newl;
+            std::cout << "1-Bit = 0 OR 1" << '\n';
+            std::cout << "1-Nibble = 4-Bits" << '\n';
+            std::cout << "1-Byte = 8-Bits = 2-Nibble" << '\n';
+            std::cout << "1-word = 2-Byte = 4-Nibble = 16-Bits" << '\n';
+            std::cout << "1-killo = 2^10" << '\n';
+            std::cout << "1-Mega = 2^20" << '\n';
+            std::cout << "1-Giga = 2^30" << '\n';
+            std::cout << "1-Tira = 2^40" << '\n';
         }
         
-        double to_bits(double amountOfdat = 1, const ocf::str & condat = "nibble")
+        double to_bits(double amountOfdat = 1, const std::string & condat = "nibble")
         {
             if (condat == "nibble")
                 return (amountOfdat * 4);
@@ -75,7 +75,7 @@ namespace etl
                 throw std::invalid_argument("wrong data choosing");
         }
         
-        double to_nibbles(double amountOfdat = 1, const ocf::str & condat = "byte")
+        double to_nibbles(double amountOfdat = 1, const std::string & condat = "byte")
         {
             if (condat == "bits")
                 return (amountOfdat / 4);
@@ -95,7 +95,7 @@ namespace etl
                 throw std::invalid_argument("wrong data choosing");
         }
 
-        double to_bytes(double amountOfdat = 1, const ocf::str & condat = "word")
+        double to_bytes(double amountOfdat = 1, const std::string & condat = "word")
         {
             if (condat == "bits")
                 return (amountOfdat / 8);
@@ -115,7 +115,7 @@ namespace etl
                 throw std::invalid_argument("wrong data choosing");
         }
         
-        double to_word(double amountOfdat = 1, const ocf::str & condat = "killo")
+        double to_word(double amountOfdat = 1, const std::string & condat = "killo")
         {
             if (condat == "bits")
                 return (amountOfdat / 16);
@@ -135,7 +135,7 @@ namespace etl
                 throw std::invalid_argument("wrong data choosing");
         }
 
-        double to_killo(double amountOfdat = 1, const ocf::str & condat = "mega")
+        double to_killo(double amountOfdat = 1, const std::string & condat = "mega")
         {
             if (condat == "bits")
                 return (amountOfdat / pow(2, 10));
@@ -155,7 +155,7 @@ namespace etl
                 throw std::invalid_argument("wrong data choosing");
         }
 
-        double to_mega(float amountOfdat = 1, const ocf::str & condat = "giga")
+        double to_mega(float amountOfdat = 1, const std::string & condat = "giga")
         {
             if (condat == "bits")
                 return (amountOfdat / pow(2, 20));
@@ -175,7 +175,7 @@ namespace etl
                 throw std::invalid_argument("wrong data choosing");
         }
 
-        double to_giga(double amountOfdat = 1, const ocf::str & condat = "Tira")
+        double to_giga(double amountOfdat = 1, const std::string & condat = "Tira")
         {
             if (condat == "bits")
                 return (amountOfdat / pow(2, 30));
@@ -195,7 +195,7 @@ namespace etl
                 throw std::invalid_argument("wrong data choosing");
         }
 
-        double to_tira(double amountOfdat = 1, const ocf::str & condat = "giga")
+        double to_tira(double amountOfdat = 1, const std::string & condat = "giga")
         {
             if (condat == "bits")
                 return (amountOfdat / pow(2, 40));
@@ -225,7 +225,7 @@ namespace etl
         {
             std::cout << "data Size: "
                       << dataSize << " "
-                      << dataType << newl;
+                      << dataType << '\n';
         }
         
         void operator=(const data &other) noexcept
@@ -236,15 +236,15 @@ namespace etl
         
         void operator=(double d) noexcept { dataSize = d; }
         
-        void operator=(const ocf::str &dt) noexcept { dataType = dt; }
+        void operator=(const std::string &dt) noexcept { dataType = dt; }
         
         bool operator==(double d) noexcept { return dataSize == d; }
         
-        bool operator==(const ocf::str &dt) noexcept { return dataType == dt; }
+        bool operator==(const std::string &dt) noexcept { return dataType == dt; }
         
         bool operator!=(double d) noexcept { return dataSize != d; }
         
-        bool operator!=(const ocf::str &dt) { return dataType != dt; }
+        bool operator!=(const std::string &dt) { return dataType != dt; }
         
         void operator+=(double d) noexcept { dataSize += d; }
         
@@ -271,7 +271,7 @@ namespace etl
         
         decimal(const hexadecimal &hex)
         {
-            ocf::str snum = hex.get();
+            std::string snum = hex.get();
             float cov = 0;
             float base = 1;
             bool isFraction = false;
@@ -298,7 +298,7 @@ namespace etl
                 else if (snum[i] >= 'a' && snum[i] <= 'f')
                     value = snum[i] - 'a' + 10;
                 else
-                    throw std::invalid_argument("Not valid character: " + ocf::str(1, snum[i]));
+                    throw std::invalid_argument("Not valid character: " + std::string(1, snum[i]));
                 if (isFraction)
                 {
                     cov += value * fractionBase;
@@ -317,10 +317,10 @@ namespace etl
         
         decimal(const octal &oct)
         {
-            ocf::str octStr = oct.get(); // Assuming octal class has a get() method
+            std::string octStr = oct.get(); // Assuming octal class has a get() method
             size_t dotPos = octStr.find('.');
-            ocf::str intPartStr = (dotPos == ocf::str::npos) ? octStr : octStr.substr(0, dotPos);
-            ocf::str fracPartStr = (dotPos == ocf::str::npos) ? "" : octStr.substr(dotPos + 1);
+            std::string intPartStr = (dotPos == std::string::npos) ? octStr : octStr.substr(0, dotPos);
+            std::string fracPartStr = (dotPos == std::string::npos) ? "" : octStr.substr(dotPos + 1);
             // Convert integer part
             float cov = 0.0;
             int base = 1;
@@ -329,7 +329,7 @@ namespace etl
                 char ch = intPartStr[i];
                 if (ch < '0' || ch > '7')
                 {
-                    std::cout << "Invalid digit in integer part: " << ch << newl;
+                    std::cout << "Invalid digit in integer part: " << ch << '\n';
                     throw std::invalid_argument("Invalid octal digit in integer part");
                 }
                 int lastdigit = ch - '0';
@@ -344,7 +344,7 @@ namespace etl
                 char ch = fracPartStr[i];
                 if (ch < '0' || ch > '7')
                 {
-                    std::cout << "Invalid digit in fractional part: " << ch << newl;
+                    std::cout << "Invalid digit in fractional part: " << ch << '\n';
                     throw std::invalid_argument("Invalid octal digit in fractional part");
                 }
                 int digit = ch - '0';
@@ -357,10 +357,10 @@ namespace etl
         decimal(const binary &bin)
         {
             // Assume binary class has a method get() that returns the binary string
-            ocf::str binStr = bin.get(); // You may need to implement get() in binary
+            std::string binStr = bin.get(); // You may need to implement get() in binary
             size_t dotPos = binStr.find('.');
-            ocf::str intPartStr = (dotPos == ocf::str::npos) ? binStr : binStr.substr(0, dotPos);
-            ocf::str fracPartStr = (dotPos == ocf::str::npos) ? "" : binStr.substr(dotPos + 1);
+            std::string intPartStr = (dotPos == std::string::npos) ? binStr : binStr.substr(0, dotPos);
+            std::string fracPartStr = (dotPos == std::string::npos) ? "" : binStr.substr(dotPos + 1);
             // Convert integer part
             float integerPart = 0;
             int base = 1;
@@ -369,7 +369,7 @@ namespace etl
                 char ch = intPartStr[i];
                 if (ch != '0' && ch != '1')
                 {
-                    std::cout << "Invalid binary digit: " << ch << newl;
+                    std::cout << "Invalid binary digit: " << ch << '\n';
                     throw std::invalid_argument("Invalid binary input");
                 }
                 int lastdigit = ch - '0';
@@ -384,7 +384,7 @@ namespace etl
                 char ch = fracPartStr[i];
                 if (ch != '0' && ch != '1')
                 {
-                    std::cout << "Invalid fractional digit: " << ch << newl;
+                    std::cout << "Invalid fractional digit: " << ch << '\n';
                     throw std::invalid_argument("Invalid binary input");
                 }
                 int digit = ch - '0';
@@ -401,12 +401,12 @@ namespace etl
         void base(char ch)
         {
             if (ch == '?' || ch == '!')
-                std::cout << "The base is 10" << newl;
+                std::cout << "The base is 10" << '\n';
         }
         
         void operator=(const hexadecimal &hex)
         {
-            ocf::str snum = hex.get();
+            std::string snum = hex.get();
             float cov = 0;
             float base = 1;
             bool isFraction = false;
@@ -433,7 +433,7 @@ namespace etl
                 else if (snum[i] >= 'a' && snum[i] <= 'f')
                     value = snum[i] - 'a' + 10;
                 else
-                    throw std::invalid_argument("Not valid character: " + ocf::str(1, snum[i]));
+                    throw std::invalid_argument("Not valid character: " + std::string(1, snum[i]));
                 if (isFraction)
                 {
                     cov += value * fractionBase;
@@ -452,10 +452,10 @@ namespace etl
         
         void operator=(const octal &oct)
         {
-            ocf::str octStr = oct.get(); // Assuming octal class has a get() method
+            std::string octStr = oct.get(); // Assuming octal class has a get() method
             size_t dotPos = octStr.find('.');
-            ocf::str intPartStr = (dotPos == ocf::str::npos) ? octStr : octStr.substr(0, dotPos);
-            ocf::str fracPartStr = (dotPos == ocf::str::npos) ? "" : octStr.substr(dotPos + 1);
+            std::string intPartStr = (dotPos == std::string::npos) ? octStr : octStr.substr(0, dotPos);
+            std::string fracPartStr = (dotPos == std::string::npos) ? "" : octStr.substr(dotPos + 1);
             // Convert integer part
             float cov = 0.0;
             int base = 1;
@@ -464,7 +464,7 @@ namespace etl
                 char ch = intPartStr[i];
                 if (ch < '0' || ch > '7')
                 {
-                    std::cout << "Invalid digit in integer part: " << ch << newl;
+                    std::cout << "Invalid digit in integer part: " << ch << '\n';
                     throw std::invalid_argument("Invalid octal digit in integer part");
                 }
                 int lastdigit = ch - '0';
@@ -479,7 +479,7 @@ namespace etl
                 char ch = fracPartStr[i];
                 if (ch < '0' || ch > '7')
                 {
-                    std::cout << "Invalid digit in fractional part: " << ch << newl;
+                    std::cout << "Invalid digit in fractional part: " << ch << '\n';
                     throw std::invalid_argument("Invalid octal digit in fractional part");
                 }
                 int digit = ch - '0';
@@ -492,10 +492,10 @@ namespace etl
         void operator=(const binary &bin)
         {
             // Assume binary class has a method get() that returns the binary string
-            ocf::str binStr = bin.get(); // You may need to implement get() in binary
+            std::string binStr = bin.get(); // You may need to implement get() in binary
             size_t dotPos = binStr.find('.');
-            ocf::str intPartStr = (dotPos == ocf::str::npos) ? binStr : binStr.substr(0, dotPos);
-            ocf::str fracPartStr = (dotPos == ocf::str::npos) ? "" : binStr.substr(dotPos + 1);
+            std::string intPartStr = (dotPos == std::string::npos) ? binStr : binStr.substr(0, dotPos);
+            std::string fracPartStr = (dotPos == std::string::npos) ? "" : binStr.substr(dotPos + 1);
             // Convert integer part
             float integerPart = 0;
             int base = 1;
@@ -504,7 +504,7 @@ namespace etl
                 char ch = intPartStr[i];
                 if (ch != '0' && ch != '1')
                 {
-                    std::cout << "Invalid binary digit: " << ch << newl;
+                    std::cout << "Invalid binary digit: " << ch << '\n';
                     throw std::invalid_argument("Invalid binary input");
                 }
                 int lastdigit = ch - '0';
@@ -519,7 +519,7 @@ namespace etl
                 char ch = fracPartStr[i];
                 if (ch != '0' && ch != '1')
                 {
-                    std::cout << "Invalid fractional digit: " << ch << newl;
+                    std::cout << "Invalid fractional digit: " << ch << '\n';
                     throw std::invalid_argument("Invalid binary input");
                 }
                 int digit = ch - '0';
@@ -722,8 +722,8 @@ namespace etl
     class hexadecimal
     {
     private:
-        ocf::str hexNum;
-        const ocf::hash_map<char, int> hexdigits = {
+        std::string hexNum;
+        const std::unordered_map<char, int> hexdigits = {
             {'0', 0},
             {'1', 1},
             {'2', 2},
@@ -744,7 +744,7 @@ namespace etl
     public:
         hexadecimal() : hexNum("") {}
         
-        hexadecimal(const ocf::str &hex)
+        hexadecimal(const std::string &hex)
         {
             hexNum = hex;
             for (char ch : hexNum)
@@ -771,7 +771,7 @@ namespace etl
                 throw std::invalid_argument("Negative decimal value not supported for hexadecimal conversion");
             if (decValue == 0)
                 hexNum = "0";
-            ocf::str result;
+            std::string result;
             int intValue = static_cast<int>(decValue);
             while (intValue > 0)
             {
@@ -796,7 +796,7 @@ namespace etl
             }
         }
         
-        void set(const ocf::str &hex)
+        void set(const std::string &hex)
         {
             hexNum = hex;
             for (char ch : hexNum)
@@ -806,16 +806,16 @@ namespace etl
             }
         }
         
-        ocf::str get() const noexcept { return hexNum; }
+        std::string get() const noexcept { return hexNum; }
         
         procedure(clear) noexcept { hexNum.clear(); }
         
-        procedure(base) noexcept { std::cout << "The base is 16" << newl; }
+        procedure(base) noexcept { std::cout << "The base is 16" << '\n'; }
 
         void base(char ch)
         {
             if (ch == '?' || ch == '!')
-                std::cout << "The base is 16" << newl;
+                std::cout << "The base is 16" << '\n';
         }
         
         bool empty() const noexcept { return hexNum.empty(); }
@@ -855,7 +855,7 @@ namespace etl
                 octBase *= 10;
                 intdecimal /= 8;
             }
-            std::cout << octalValue << newl;
+            std::cout << octalValue << '\n';
         }
         
         float operator=(binary &bin) const
@@ -906,7 +906,7 @@ namespace etl
                 hexNum = "0";
                 return *this;
             }
-            ocf::str result;
+            std::string result;
             int intValue = static_cast<int>(decValue);
             while (intValue > 0)
             {
@@ -1103,7 +1103,7 @@ namespace etl
     class octal
     {
     private:
-        ocf::str octNum;
+        std::string octNum;
 
     public:
         octal() : octNum("") {}
@@ -1115,49 +1115,49 @@ namespace etl
             {
                 if (ch < '0' || ch > '7')
                 {
-                    std::cout << "Invalid octal character: " << ch << newl;
+                    std::cout << "Invalid octal character: " << ch << '\n';
                     throw std::invalid_argument("Invalid octal input");
                 }
             }
         }
         
-        octal(const ocf::str &oct)
+        octal(const std::string &oct)
         {
             octNum = oct;
             for (char ch : octNum)
             {
                 if (ch < '0' || ch > '7')
                 {
-                    std::cout << "Invalid octal character: " << ch << newl;
+                    std::cout << "Invalid octal character: " << ch << '\n';
                     throw std::invalid_argument("Invalid octal input");
                 }
             }
         }
         
-        void set(const ocf::str &oct)
+        void set(const std::string &oct)
         {
             octNum = oct;
             for (char ch : octNum)
             {
                 if (ch < '0' || ch > '7')
                 {
-                    std::cout << "Invalid octal character: " << ch << newl;
+                    std::cout << "Invalid octal character: " << ch << '\n';
                     throw std::invalid_argument("Invalid octal input");
                 }
             }
         }
         
-        ocf::str get() const noexcept
+        std::string get() const noexcept
         {
             return octNum;
         }
 
-        procedure(base) noexcept { std::cout << "The base is 8" << newl; }
+        procedure(base) noexcept { std::cout << "The base is 8" << '\n'; }
         
         void base(char ch) noexcept
         {
             if (ch == '?' || ch == '!')
-                std::cout << "The base is 8" << newl;
+                std::cout << "The base is 8" << '\n';
         }
         
         bool empty() const
@@ -1183,7 +1183,7 @@ namespace etl
                 base *= 8;
             }
             // Convert decimal to binary string
-            ocf::str binaryValue;
+            std::string binaryValue;
             int tempdecimal = decimalValue;
             if (tempdecimal == 0)
                 binaryValue = "0";
@@ -1196,7 +1196,7 @@ namespace etl
                 }
             }
             // You may want to set this value to a member or print it, depending on your design
-            std::cout << binaryValue << newl;
+            std::cout << binaryValue << '\n';
         }
         
         void operator=(decimal &dec) const
@@ -1233,7 +1233,7 @@ namespace etl
                 base *= 8;
             }
             // Convert decimal to hexadecimal string
-            ocf::str hexValue;
+            std::string hexValue;
             int tempdecimal = decimalValue;
             if (tempdecimal == 0)
                 hexValue = "0";
@@ -1420,19 +1420,19 @@ namespace etl
     class binary
     {
     private:
-        ocf::str bin;
-        ocf::str binNum;
+        std::string bin;
+        std::string binNum;
 
     public:
 
         binary() : bin(""), binNum("") {}
 
-        binary(const ocf::str &bincode)
+        binary(const std::string &bincode)
         {
             bin = bincode;
             if (!binary_test(bin))
             {
-                std::cout << "Invalid binary input" << newl;
+                std::cout << "Invalid binary input" << '\n';
                 throw std::invalid_argument("Invalid binary input");
             }
         }
@@ -1442,27 +1442,27 @@ namespace etl
             binNum = std::to_string(bincode);
             if (!binary_test(binNum))
             {
-                std::cout << "Invalid binary input" << newl;
+                std::cout << "Invalid binary input" << '\n';
                 throw std::invalid_argument("Invalid binary input");
             }
         }
 
-        void set(const ocf::str &bincode)
+        void set(const std::string &bincode)
         {
             bin = bincode;
             if (!binary_test(bin))
             {
-                std::cout << "Invalid binary input" << newl;
+                std::cout << "Invalid binary input" << '\n';
                 throw std::invalid_argument("Invalid binary input");
             }
         }
 
-        ocf::str get() const noexcept
+        std::string get() const noexcept
         {
             return bin.empty() ? binNum : bin;
         }
 
-        bool binary_test(const ocf::str &bincode)
+        bool binary_test(const std::string &bincode)
         {
             for (char ch : bincode)
             {
@@ -1483,18 +1483,18 @@ namespace etl
             binNum.clear();
         }
 
-        procedure(base) noexcept { std::cout << "The base is 2" << newl; }
+        procedure(base) noexcept { std::cout << "The base is 2" << '\n'; }
 
         void base(char ch) noexcept
         {
             if (ch == '?' || ch == '!')
-                std::cout << "The base is 2" << newl;
+                std::cout << "The base is 2" << '\n';
         }
 
         // true ~~> positive || false ~~> negative
-        ocf::str onesComplement(ocf::str bincode, bool numsing = true)
+        std::string onesComplement(std::string bincode, bool numsing = true)
         {
-            ocf::str resultCode;
+            std::string resultCode;
             for (char bit : bincode)
             {
                 if (bit == '0')
@@ -1509,18 +1509,18 @@ namespace etl
             return resultCode;
         }
 
-        ocf::str twosComplement(ocf::str bincode)
+        std::string twosComplement(std::string bincode)
         {
             if (bincode.empty())
             {
-                std::cout << "Error: Empty input!" << newl;
+                std::cout << "Error: Empty input!" << '\n';
                 throw std::invalid_argument("Empty input");
             }
             for (char bit : bincode)
             {
                 if (bit != '0' && bit != '1')
                 {
-                    std::cout << "Error: Invalid character in input: " << bit << newl;
+                    std::cout << "Error: Invalid character in input: " << bit << '\n';
                     throw std::invalid_argument("Invalid character in input");
                 }
             }
@@ -1549,12 +1549,12 @@ namespace etl
         {
             if (bin.empty() && binNum.empty())
                 throw std::invalid_argument("No binary value provided");
-            ocf::str targetBin = bin.empty() ? binNum : bin;
+            std::string targetBin = bin.empty() ? binNum : bin;
             // Convert binary string to decimal
             float decimalValue = 0.0f;
             size_t dotPos = targetBin.find('.');
-            ocf::str intPartStr = (dotPos == ocf::str::npos) ? targetBin : targetBin.substr(0, dotPos);
-            ocf::str fracPartStr = (dotPos == ocf::str::npos) ? "" : targetBin.substr(dotPos + 1);
+            std::string intPartStr = (dotPos == std::string::npos) ? targetBin : targetBin.substr(0, dotPos);
+            std::string fracPartStr = (dotPos == std::string::npos) ? "" : targetBin.substr(dotPos + 1);
 
             // Integer part
             int base = 1;
@@ -1587,9 +1587,9 @@ namespace etl
         {
             if (bin.empty() && binNum.empty())
                 throw std::invalid_argument("No binary value provided");
-            ocf::str targetBin = bin.empty() ? binNum : bin;
+            std::string targetBin = bin.empty() ? binNum : bin;
             // Helper: Convert binary string to decimal
-            auto binaryTodecimal = [](const ocf::str &binStr) -> int
+            auto binaryTodecimal = [](const std::string &binStr) -> int
             {
                 int result = 0;
                 for (char ch : binStr)
@@ -1602,7 +1602,7 @@ namespace etl
                 return result;
             };
             int decimalValue = binaryTodecimal(targetBin);
-            ocf::str octalValue;
+            std::string octalValue;
             if (decimalValue == 0)
                 octalValue = "0";
             else
@@ -1620,9 +1620,9 @@ namespace etl
         {
             if (bin.empty() && binNum.empty())
                 throw std::invalid_argument("No binary value provided");
-            ocf::str targetBin = bin.empty() ? binNum : bin;
+            std::string targetBin = bin.empty() ? binNum : bin;
             // Helper: Convert binary string to decimal
-            auto binaryTodecimal = [](const ocf::str &binStr) -> int
+            auto binaryTodecimal = [](const std::string &binStr) -> int
             {
                 int result = 0;
                 for (char ch : binStr)
@@ -1635,7 +1635,7 @@ namespace etl
                 return result;
             };
             int decimalValue = binaryTodecimal(targetBin);
-            ocf::str hexValue;
+            std::string hexValue;
             if (decimalValue == 0)
             {
                 hexValue = "0";
@@ -1667,7 +1667,7 @@ namespace etl
         {
             if (bin.empty() && binNum.empty())
                 throw std::invalid_argument("No binary value provided");
-            ocf::str &targetBin = bin.empty() ? binNum : bin;
+            std::string &targetBin = bin.empty() ? binNum : bin;
             int carry = 1;
             for (int i = targetBin.length() - 1; i >= 0 && carry; --i)
             {
@@ -1700,7 +1700,7 @@ namespace etl
         {
             if (bin.empty() && binNum.empty())
                 throw std::invalid_argument("No binary value provided");
-            ocf::str &targetBin = bin.empty() ? binNum : bin;
+            std::string &targetBin = bin.empty() ? binNum : bin;
             int carry = 1;
             for (int i = targetBin.length() - 1; i >= 0 && carry; --i)
             {
@@ -1822,10 +1822,10 @@ namespace etl
         ~binary() = default;
     };
 
-    ocf::str to_hex(int num) noexcept
+    std::string to_hex(int num) noexcept
     {
         float fnum = num;
-        ocf::str Newstr, result;
+        std::string Newstr, result;
         for (int i = 0; i < num; i++)
         {
             fnum /= 16;
@@ -1880,7 +1880,7 @@ namespace etl
         return count;
     }
 
-    bool binary_test(ocf::str bincode) noexcept
+    bool binary_test(std::string bincode) noexcept
     {
         for (int i = 0; i < bincode.length(); i++)
         {
@@ -1890,18 +1890,18 @@ namespace etl
         return true;
     }
 
-    ocf::str reverse(ocf::str result) noexcept
+    std::string reverse(std::string result) noexcept
     {
-        ocf::str NewRes;
+        std::string NewRes;
         int len = result.length();
         for (int i = len - 1; i >= 0; i--)
             NewRes += result[i];
         return NewRes;
     }
 
-    ocf::str toBCd(int num) noexcept
+    std::string toBCd(int num) noexcept
     {
-        ocf::str result;
+        std::string result;
         while (num)
         {
             if (num % 10 == 0)
@@ -1929,10 +1929,10 @@ namespace etl
         return result;
     }
 
-    ocf::str excess_3(int num) noexcept
+    std::string excess_3(int num) noexcept
     {
         int NewNum;
-        ocf::str result;
+        std::string result;
         while (num)
         {
             NewNum = num % 10;
@@ -1961,9 +1961,9 @@ namespace etl
         return result;
     }
 
-    ocf::str code_2421(int num) noexcept
+    std::string code_2421(int num) noexcept
     {
-        ocf::str result;
+        std::string result;
         while (num)
         {
             if (num % 10 == 0)
@@ -1991,9 +1991,9 @@ namespace etl
         return result;
     }
 
-    ocf::str code_8421(int num) noexcept
+    std::string code_8421(int num) noexcept
     {
-        ocf::str result;
+        std::string result;
         while (num)
         {
             if (num % 10 == 0)
@@ -2021,10 +2021,10 @@ namespace etl
         return result;
     }
 
-    ocf::str gray_code(ocf::str bincode) noexcept
+    std::string gray_code(std::string bincode) noexcept
     {
         size_t binlen = bincode.length();
-        ocf::str resultCode;
+        std::string resultCode;
         if (binlen == 0)
             return "no value send to the function";
         // First bit of Gray code is the same as first bit of binary
@@ -2040,18 +2040,18 @@ namespace etl
         return resultCode;
     }
 
-    ocf::str ASCII(char ch) noexcept
+    std::string ASCII(char ch) noexcept
     {
         int ChNum = ch;
         int result_code = to_binary(ChNum);
         return std::to_string(result_code);
     }
     
-    ocf::str error_detecting_code(ocf::str bincode, bool evenParity = true) noexcept
+    std::string error_detecting_code(std::string bincode, bool evenParity = true) noexcept
     {
         if (!binary_test(bincode))
             return "wrong value in the code.";
-        ocf::str result;
+        std::string result;
         short int count = 0;
         for (int i = 0; i < bincode.length(); i++)
             if (bincode[i] == '1')

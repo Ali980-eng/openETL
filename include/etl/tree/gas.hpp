@@ -1,8 +1,7 @@
 // gas: generalized abstract syntax tree
-
 #include "binary.hpp"
 #include "etl/token.hpp"
-#include "cformat/types.h"
+#include "etl/hash.hpp"
 
 #pragma once
 #ifndef ETL___TREE___GAS_HPP
@@ -15,16 +14,16 @@ namespace etl
         class gas
         {
         private:
-            binary<ocf::str, false> tree;
+            binary<std::string, false> tree;
             etl::hash_enum hash_order;
 
         public:
             gas() = default;
             ~gas() = default;
 
-            gas(const std::initializer_list<ocf::str> &list) noexcept : hash_order(list)
+            gas(const std::initializer_list<std::string> &list) noexcept : hash_order(list)
             {
-                for (ocf::str element : list)
+                for (std::string element : list)
                 {
                     tree.add(true, element);
                 }

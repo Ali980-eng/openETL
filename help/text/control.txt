@@ -19,7 +19,7 @@ strictly increasing. Configure an input function before calling `compute`.
 Invalid input or time values throw `std::logic_error` or
 `std::invalid_argument`, respectively.
 
-Each computation is retained in an `ocf::hash_map<double, double>` keyed by
+Each computation is retained in an `std::unordered_map<double, double>` keyed by
 sample time. Call `reserve_output_values(count)` before bulk computation to
 reduce rehashing, or `clear_output_values()` to discard stored samples without
 resetting the controller state. `compute_over_time(start, end, step)` requires

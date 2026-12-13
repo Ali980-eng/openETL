@@ -43,9 +43,9 @@ in the current working directory.
 **Notes:** This constructor uses the current working directory as the 
 default managed directory. If you want to manage text files in a 
 directory, create an instance of `file` with the desired path using the 
-second parameter (`const ocf::str &dirPath`).
+second parameter (`const std::string &dirPath`).
 
-#### Function: `change_directory(const ocf::str &dirPath)`
+#### Function: `change_directory(const std::string &dirPath)`
 ---------------------------------------------------------
 
 **Purpose:** Changes the directory where text files are managed. If the 
@@ -61,7 +61,7 @@ will be managed.
 different location within your project. It ensures that the directory 
 exists before managing any files within it.
 
-#### Function: `make_directory(const ocf::str &dirPath)`
+#### Function: `make_directory(const std::string &dirPath)`
 ------------------------------------------------------
 
 **Purpose:** Creates a new directory if it does not already exist.
@@ -76,7 +76,7 @@ exists before managing any files within it.
 new or existing directory, this method helps ensure those directories are 
 available before creating any files within them.
 
-#### Function: `create(const ocf::str &filename)`
+#### Function: `create(const std::string &filename)`
 ----------------------------------------------------
 
 **Purpose:** Creates a new text file with the specified filename in the 
@@ -91,7 +91,7 @@ managed directory. The file will be overwritten if it already exists.
 other reasons, a `std::runtime_error` is thrown with an appropriate error 
 message. It's important to handle these errors appropriately in your code.
 
-#### Function: `append(const ocf::str &filename, const ocf::str &content)`
+#### Function: `append(const std::string &filename, const std::string &content)`
 --------------------------------------------------------------------------
 
 **Purpose:** Appends content to an existing text file. If the file does 
@@ -108,7 +108,7 @@ issues or other reasons, a `std::runtime_error` is thrown with an
 appropriate error message. It's important to handle these errors 
 appropriately in your code.
 
-#### Function: `read(const ocf::str &filename)`
+#### Function: `read(const std::string &filename)`
 ---------------------------------------------------
 
 **Purpose:** Reads the contents of a text file and returns it as a string.
@@ -124,7 +124,7 @@ file. If the file does not exist, this method will throw a
 issues or other reasons, a `std::runtime_error` is thrown with an 
 appropriate error message.
 
-#### Function: `exists(const ocf::str &filename)`
+#### Function: `exists(const std::string &filename)`
 ---------------------------------------------------
 
 **Purpose:** Checks if the specified text file exists in the managed 
@@ -136,7 +136,7 @@ directory.
 **Returns:** A boolean indicating whether the specified file exists. 
 Returns true if the file exists, false otherwise.
 
-#### Function: `remove(const ocf::str &filename)`
+#### Function: `remove(const std::string &filename)`
 ---------------------------------------------------
 
 **Purpose:** Removes a text file from the managed directory.

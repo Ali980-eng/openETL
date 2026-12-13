@@ -35,9 +35,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <source_location>
-
 #include "benchmark.hpp"
-#include "cformat/types.h"
 
 #pragma once
 #ifndef ETL___ERROR_HPP
@@ -53,8 +51,8 @@ namespace etl {
      */
     class error {
         private:
-        ocf::str name;
-        ocf::str description;
+        std::string name;
+        std::string description;
         std::source_location errLocation;
         float event;
 
@@ -72,7 +70,7 @@ namespace etl {
          * @brief Constructor that creates an error with a name.
          * @param name The name/type of the error.
          */
-        error(const ocf::str& Name) noexcept : name(Name), 
+        error(const std::string& Name) noexcept : name(Name), 
         errLocation(std::source_location::current()),
         event(errTimer.get_duration()) {}
 
@@ -81,7 +79,7 @@ namespace etl {
          * @param name The name/type of the error.
          * @param description A detailed description of the error.
          */
-        error(const ocf::str& Name, const ocf::str& Description) noexcept : 
+        error(const std::string& Name, const std::string& Description) noexcept : 
         name(Name), description(Description), 
         errLocation(std::source_location::current()), 
         event(errTimer.get_duration()) {}
@@ -110,7 +108,7 @@ namespace etl {
 
         constexpr float get_time() const noexcept { return event; }
 
-        ocf::str get_file() const noexcept { return errLocation.file_name(); }
+        std::string get_file() const noexcept { return errLocation.file_name(); }
 
         constexpr size_t get_line() noexcept { return (size_t) errLocation.line(); }
 
@@ -120,25 +118,25 @@ namespace etl {
          * @brief Generates a formatted string representation of the error.
          * @return A formatted string containing error name, description, and time.
          */
-        ocf::str printingFormat() noexcept {
-            ocf::str result;
+        std::string printingFormat() noexcept {
+            std::string result;
             if(!name.empty()) { 
-                result += ocf::str("error name: " + 
+                result += std::string("error name: " + 
                     name + "\n");
             }
             else {
                 result += "error name: Unknown \n";
             }
             if(!description.empty()) {
-                result += ocf::str("error description: " + 
+                result += std::string("error description: " + 
                     description + "\n");
             }
             else {
                 result += "error description: nothing \n";
             }
-            result += ocf::str("Error File: " + get_file());
-            result += ocf::str("Error Line: " + std::to_string(get_line()));
-            result += ocf::str("Error Time: " + std::to_string(event) + " ms.\n");
+            result += std::string("Error File: " + get_file());
+            result += std::string("Error Line: " + std::to_string(get_line()));
+            result += std::string("Error Time: " + std::to_string(event) + " ms.\n");
             return result;
         }
 
@@ -168,18 +166,18 @@ namespace etl {
      */
     std::ostream& operator<<(std::ostream& os, const error& e) noexcept {
         if(!e.name.empty()) { 
-            os << ocf::str("error name: " + e.name + "\n");
+            os << std::string("error name: " + e.name + "\n");
         }
         else {
             os << "error name: Unknown \n";
         }
         if(!e.description.empty()) {
-            os << ocf::str("error description: " + e.description + "\n");
+            os << std::string("error description: " + e.description + "\n");
         }
         else {
             os << "error description: nothing \n";
         }
-        os << ocf::str("Error Time: " + std::to_string(e.event) + " ms.\n");
+        os << std::string("Error Time: " + std::to_string(e.event) + " ms.\n");
         return os;
     }
 
@@ -206,7 +204,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Wrong Indexing" and provided description.
          */
-        error wrong_indexing(const ocf::str &description) noexcept {
+        error wrong_indexing(const std::string &description) noexcept {
             return error{"Wrong Indexing", description};
         }
 
@@ -223,7 +221,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Wrong declaration" and provided description.
          */
-        error wrong_declaration(const ocf::str &description) noexcept {
+        error wrong_declaration(const std::string &description) noexcept {
             return error{"Wrong declaration", description};
         }
 
@@ -240,7 +238,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Wrong Construction" and provided description.
          */
-        error wrong_construction(const ocf::str &description) noexcept {
+        error wrong_construction(const std::string &description) noexcept {
             return error{"Wrong Construction", description};
         }
 
@@ -257,7 +255,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Bad Input" and provided description.
          */
-        error bad_input(const ocf::str &description) noexcept {
+        error bad_input(const std::string &description) noexcept {
             return error{"Bad Input", description};
         }
 
@@ -274,7 +272,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Undefined Behavior" and provided description.
          */
-        error undefined_behavior(const ocf::str &description) noexcept {
+        error undefined_behavior(const std::string &description) noexcept {
             return error{"Undefined Behavior", description};
         }
         
@@ -291,7 +289,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Invalid Argument" and provided description.
          */
-        error invalid_argument(const ocf::str &description) noexcept {
+        error invalid_argument(const std::string &description) noexcept {
             return error{"Invalid Argument", description};
         }
         
@@ -308,7 +306,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Out Of Range" and provided description.
          */
-        error OutOfRange(const ocf::str &description) noexcept {
+        error OutOfRange(const std::string &description) noexcept {
             return error{"Out Of Range", description};
         }
 
@@ -325,7 +323,7 @@ namespace etl {
          * @param description The error description.
          * @return An error object with the type "Internal Problem" and provided description.
          */
-        error internal_problem(const ocf::str &description) noexcept {
+        error internal_problem(const std::string &description) noexcept {
             return error{"Internal Problem", description};
         }
     }

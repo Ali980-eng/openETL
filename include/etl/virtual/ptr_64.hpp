@@ -2,8 +2,8 @@
 #include <cstdint>
 #include <stdexcept>
 #include <sstream>
-#include "cformat/structure.h"
-#include "cformat/types.h"
+ 
+ 
 
 #pragma once
 #ifndef ETL___VIRTUAL___PTR_64_HPP
@@ -68,11 +68,11 @@ namespace etl
              * @return A string containing the hexadecimal representation followed by 'h' suffix.
              *         For example, value 18446744073709551615 returns "ffffffffffffffffh"
              */
-            ocf::str get_str() const noexcept
+            std::string get_str() const noexcept
             {
                 std::stringstream ss;
                 ss << std::hex << ptr;
-                ocf::str hexadecimal_result = ss.str();
+                std::string hexadecimal_result = ss.str();
                 return hexadecimal_result + "h";
             }
 
@@ -80,7 +80,7 @@ namespace etl
              * @brief Resets the virtual pointer to 0.
              * @post ptr == 0
              */
-            constexpr procedure(clear) noexcept { ptr = 0; }
+            constexpr void clear() noexcept { ptr = 0; }
 
             /**
              * @brief Checks if the virtual pointer is empty (zero).

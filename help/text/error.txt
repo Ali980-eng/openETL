@@ -15,8 +15,8 @@ Object: error
 - **Description:** Main error class for storing and managing error 
 information.
 - **Members:**
-  - **name (ocf::str):** Stores the name/type of the error.
-  - **description (ocf::str):** Stores a detailed description of the 
+  - **name (std::string):** Stores the name/type of the error.
+  - **description (std::string):** Stores a detailed description of the 
 error.
   - **errLocation:** Source location where the error occurred, 
 providing file and line numbers.
@@ -31,8 +31,8 @@ Function: error()
 or a name plus description. The default constructor creates an unknown 
 error.
 - **Parameters:**
-  - **Name (ocf::str):** Name of the error, optional.
-  - **Description (ocf::str):** Description of the error, required if 
+  - **Name (std::string):** Name of the error, optional.
+  - **Description (std::string):** Description of the error, required if 
 `Name` is not provided.
 
 Function: empty(bool isName)
@@ -62,7 +62,7 @@ milliseconds.
 Function: get_file()
 ---------------------------------
 - **Purpose:** Returns the file where the error occurred.
-- **Returns:** An ocf::str containing the file name as it appears in the 
+- **Returns:** An std::string containing the file name as it appears in the 
 source code.
 
 Function: get_line()
@@ -75,7 +75,7 @@ Function: printingFormat()
 ---------------------------------
 - **Purpose:** Generates a formatted string representation of the error, 
 including the name, description, and time it occurred.
-- **Returns:** An ocf::str containing the formatted error details.
+- **Returns:** An std::string containing the formatted error details.
 
 Function: operator<< (std::ostream& os, const error& e)
 ---------------------------------

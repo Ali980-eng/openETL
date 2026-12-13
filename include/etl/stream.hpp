@@ -30,7 +30,7 @@
 #include <stack>
 
 #include "io.hpp"
-#include "cformat/structure.h"
+ 
 
 #pragma once
 #ifndef ETL___STREAM_HPP

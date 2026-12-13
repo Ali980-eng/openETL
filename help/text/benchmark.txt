@@ -43,7 +43,7 @@ for benchmarking purposes.
 
 ## FUNCTIONS
 
-### execution_time<T>(ocf::func<T()> input_func)
+### execution_time<T>(std::function<T()> input_func)
 
 #### Purpose
 Measures the execution time of a parameter less function.
@@ -51,7 +51,7 @@ It takes a callable object as an argument and executes
 it once using @ref code_timer in manual mode.
 
 #### Parameters:
-- input_func (ocf::func<T()>):
+- input_func (std::function<T()>):
   The function or lambda to measure its execution time.
 
 #### Returns: 
@@ -66,24 +66,24 @@ auto duration = etl::benchmark::execution_time<void>([] {
 std::cout << "Duration: " << duration * 1000.0f << " ms\n";
 ```
 
-### execution_time<T, T2>(ocf::func<T(T2)> input_func, T2 arg)
+### execution_time<T, T2>(std::function<T(T2)> input_func, T2 arg)
 
 #### Purpose
 Measures the execution time of a single-argument function.
 
 #### Parameters:
-- input_func (ocf::func<T(T2)>): 
+- input_func (std::function<T(T2)>): 
   The function to measure its execution time.
 - arg (T2):
   Argument to pass to the function.
 
-### execution_time<T1, T2, T3>(ocf::func<T1(T2, T3)> input_func, T2 arg1, T3 arg2)
+### execution_time<T1, T2, T3>(std::function<T1(T2, T3)> input_func, T2 arg1, T3 arg2)
 
 #### Purpose
 Measures the execution time of a two-argument function with different types.
 
 #### Parameters:
-- input_func (ocf::func<T1(T2, T3)>): The function to measure its execution time.
+- input_func (std::function<T1(T2, T3)>): The function to measure its execution time.
 - arg1 (T2): First argument to pass to the function.
 - arg2 (T3): Second argument to pass to the function.
 
@@ -105,43 +105,43 @@ It compares the provided execution time against predefined time benchmarks for s
 
 #### Example Usage:
 ```cpp
-ocf::str complexity = etl::benchmark::execution_type(0.0023, 1000);
+std::string complexity = etl::benchmark::execution_type(0.0023, 1000);
 std::cout << "Estimated complexity: " << complexity << "\n";
 ```
 
-### function_data<T>(ocf::func<T()> f)
+### function_data<T>(std::function<T()> f)
 
 #### Purpose
   Measures additional memory usage caused by 
   executing a parameter less function.
 
 #### Parameters:
-- f (ocf::func<T()>):
+- f (std::function<T()>):
   The function to execute and measure its memory usage for,
   e.g., vector or string operations.
 
 #### Returns: 
 - Additional memory used in bytes (0 if no increase).
 
-### function_data<T1, T2>(ocf::func<T1(T2)> f, T2 input)
+### function_data<T1, T2>(std::function<T1(T2)> f, T2 input)
 
 #### Purpose
 Measures additional memory usage caused by executing 
 a single-argument function.
 
 #### Parameters:
-- f (ocf::func<T1(T2)>): 
+- f (std::function<T1(T2)>): 
   The function to execute and measure its memory usage for.
 - input (T2): Argument to pass to the function.
 
-### function__data<T1, T2, T3>(ocf::func<T1(T2, T3)> f, T2 arg1, T3 arg2)
+### function__data<T1, T2, T3>(std::function<T1(T2, T3)> f, T2 arg1, T3 arg2)
 
 #### Purpose
   Measures additional memory usage caused 
   by executing a two-argument function.
 
 #### Parameters:
-- f (ocf::func<T1(T2, T3)>): 
+- f (std::function<T1(T2, T3)>): 
   The function to execute and measure its memory usage for.
 - arg1 (T2): 
   First argument to pass to the function.

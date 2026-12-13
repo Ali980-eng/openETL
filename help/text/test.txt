@@ -43,7 +43,7 @@ The framework features include:
 - No-throw guarantee (noexcept).
 - Support for parameterized tests and names descriptions.
 - Automatic test counting and categorization.
-- Works seamlessly with STL containers, specifically ocf::vec.
+- Works seamlessly with STL containers, specifically  std::vector.
 - Compile-time evaluation support (constexpr).
 
 ## Usage Example

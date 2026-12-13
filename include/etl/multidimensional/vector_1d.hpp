@@ -2,8 +2,8 @@
 #include <cmath>
 #include <iostream>
 #include "etl/function.hpp"
-#include "cformat/structure.h"
-#include "cformat/types.h"
+ 
+ 
 
 #pragma once
 #ifndef ETL___MULTIDIMENSIONAL___VECTOR_1D_HPP
@@ -24,7 +24,7 @@ namespace etl
     private:
         size_t max_size = 0; // Default size to -1 to indicate uninitialized
         bool fixed_size = false;
-        ocf::vec<T> list;
+         std::vector<T> list;
 
     public:
         /**
@@ -36,7 +36,7 @@ namespace etl
          * Constructor that initializes the list with an initializer list
          * @param init Initializer list to initialize the list
          */
-        vector_1d(ocf::initList<T> init) : list(init)
+        vector_1d(std::initializer_list<T> init) : list(init)
         {
             if (fixed_size)
             {
@@ -61,7 +61,7 @@ namespace etl
          * @param init Initializer list to initialize the list
          * @throws runtime_error if num is negative
          */
-        vector_1d(int num, ocf::initList<T> init) : list(init)
+        vector_1d(int num, std::initializer_list<T> init) : list(init)
         {
             if (num < 0)
                 throw std::runtime_error("size can not be negative");
@@ -79,7 +79,7 @@ namespace etl
          * @param i Optional parameter (currently unused, defaults to 0).
          * @throws std::length_error if vec2d.size() exceeds max_size when max_size != -1.
          */
-        vector_1d(const ocf::vec<ocf::vec<T>> &input2d, unsigned int i = 0)
+        vector_1d(const  std::vector< std::vector<T>> &input2d, unsigned int i = 0)
         {
             if (input2d.size() > max_size && max_size != -1)
                 throw std::length_error("unmatched to the fixed size of the vector_1d");
@@ -132,7 +132,7 @@ namespace etl
          * Constructor that initializes the list with a vector_1d
          * @param NewList vector_1d to initialize the list
          */
-        vector_1d(const ocf::vec<T> &NewList) { list = NewList; }
+        vector_1d(const  std::vector<T> &NewList) { list = NewList; }
 
         /**
          * Constructor that initializes the list with a vector_1d and a specified size
@@ -140,7 +140,7 @@ namespace etl
          * @param s Size of the list
          * @throws runtime_error if s is negative
          */
-        void set(const ocf::vec<T> &NewList) noexcept { list = NewList; }
+        void set(const  std::vector<T> &NewList) noexcept { list = NewList; }
 
         /**
          * Sets the list with a vector_1d and a specified size
@@ -170,7 +170,7 @@ namespace etl
                 throw std::runtime_error("size can not be negative");
             if (max_size != -1 && list.size() > s)
             {
-                ocf::vec<T> temp = list;
+                 std::vector<T> temp = list;
                 list.clear();
                 for (size_t i = 0; i < s; i++)
                     list.push_back(temp[i]);
@@ -186,14 +186,14 @@ namespace etl
          * Gets the current size of the vector_1d
          * @return The size of the vector_1d
          */
-        const ocf::vec<T> &get() const noexcept { return list; }
+        const  std::vector<T> &get() const noexcept { return list; }
 
         /**
          * Gets a copy of the current vector_1d
          * @return A copy of the vector_1d
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
-        ocf::vec<T> get_copy() const noexcept { return list; }
+         std::vector<T> get_copy() const noexcept { return list; }
 
         /**
          * Gets the size of the vector_1d
@@ -248,11 +248,11 @@ namespace etl
          * @return A vector_1d containing the elements of the list in reverse order
          * @throws runtime_error if the list is empty
          */
-        ocf::vec<T> reverse() const
+         std::vector<T> reverse() const
         {
             if (list.empty())
                 throw std::runtime_error("empty list can not do this operation");
-            ocf::vec<T> reversed;
+             std::vector<T> reversed;
             for (auto it = list.rbegin(); it != list.rend(); ++it)
                 reversed.push_back(*it);
             return reversed;
@@ -264,7 +264,7 @@ namespace etl
          * @return A vector_1d containing the elements of the specified portion of the list in reverse order
          * @throws runtime_error if the list is empty or if the begin index is out of range
          */
-        ocf::vec<T> reverse(int begin) const
+         std::vector<T> reverse(int begin) const
         {
             if (list.empty())
                 throw std::runtime_error("empty list can not do this operation");
@@ -274,7 +274,7 @@ namespace etl
                 return {};
             if (begin == 0)
                 return reverse();
-            ocf::vec<T> reversed;
+             std::vector<T> reversed;
             for (auto it = list.rbegin() + (list.size() - begin - 1); it != list.rend(); ++it)
                 reversed.push_back(*it);
             return reversed;
@@ -287,7 +287,7 @@ namespace etl
          * @return A vector_1d containing the elements of the specified portion of the list in reverse order
          * @throws runtime_error if the list is empty or if the begin or end index is out of range
          */
-        ocf::vec<T> reverse(int begin, int end) const
+         std::vector<T> reverse(int begin, int end) const
         {
             if (list.empty())
                 throw std::runtime_error("empty list can not do this operation");
@@ -297,7 +297,7 @@ namespace etl
                 return reverse();
             if (begin == end)
                 return {};
-            ocf::vec<T> reversed;
+             std::vector<T> reversed;
             for (auto it = list.rbegin() + (list.size() - end); it != list.rbegin() + (list.size() - begin + 1); ++it)
                 reversed.push_back(*it);
             return reversed;
@@ -373,7 +373,7 @@ namespace etl
         {
             if (max_size != -1 && static_cast<int>(list.size()) >= max_size)
                 throw std::runtime_error("List size limit reached, cannot push front");
-            ocf::vec<T> temp;
+             std::vector<T> temp;
             temp.push_back(value);
             for (size_t i = 0; i < list.size(); i++)
                 temp.push_back(list[i]);
@@ -422,7 +422,7 @@ namespace etl
         {
             if (list.empty())
                 throw std::runtime_error("List is empty, cannot pop front");
-            ocf::vec<T> temp;
+             std::vector<T> temp;
             for (size_t i = 1; i < list.size(); i++)
                 temp.push_back(list[i]);
             list.clear();
@@ -532,7 +532,7 @@ namespace etl
         {
             if (index < 0 || index >= static_cast<int>(list.size()))
                 throw std::runtime_error("Index out of range");
-            ocf::vec<T> temp;
+             std::vector<T> temp;
             for (size_t i = 0; i < list.size(); i++)
             {
                 if (static_cast<int>(i) == index)
@@ -552,7 +552,7 @@ namespace etl
          */
         void erase(T Key) noexcept
         {
-            ocf::vec<T> temp;
+             std::vector<T> temp;
             for (size_t i = 0; i < list.size(); i++)
             {
                 if (Key == list[i])
@@ -573,7 +573,7 @@ namespace etl
          */
         void erase(func<bool(T)> fx) noexcept
         {
-            ocf::vec<T> temp;
+             std::vector<T> temp;
             for (size_t i = 0; i < list.size(); i++)
             {
                 if (fx(list[i]))
@@ -614,7 +614,7 @@ namespace etl
          */
         void add_before(T Node, T Key) noexcept
         {
-            ocf::vec<T> temp;
+             std::vector<T> temp;
             for (size_t i = 0; i < list.size(); i++)
             {
                 if (list[i] == Node)
@@ -638,7 +638,7 @@ namespace etl
          */
         void add_after(T Node, T Key) noexcept
         {
-            ocf::vec<T> temp;
+             std::vector<T> temp;
             for (size_t i = 0; i < list.size(); i++)
             {
                 if (list[i] == Node)
@@ -705,7 +705,7 @@ namespace etl
          * @post Replaces the current vector_1d with the input vector_1d
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
-        void operator=(const ocf::vec<T> &input)
+        void operator=(const  std::vector<T> &input)
         {
             if (input.size() > max_size && max_size != -1)
                 throw std::runtime_error("List size limit reached, cannot assign vector_1d");
@@ -720,7 +720,7 @@ namespace etl
          * @return True if the list is equal to the vector_1d, false otherwise
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
-        bool operator==(const ocf::vec<T> &input) const noexcept
+        bool operator==(const  std::vector<T> &input) const noexcept
         {
             if (vec.empty() && list.empty())
                 return true;
@@ -758,7 +758,7 @@ namespace etl
          * @post Adds the vector_1d to the list
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
-        void operator+(const ocf::vec<T> &input)
+        void operator+(const  std::vector<T> &input)
         {
             if (vec.empty() || list.empty())
                 return;
@@ -811,7 +811,7 @@ namespace etl
          * @post Subtracts the vector_1d from the list
          * @note This function is noexcept, meaning it does not throw exceptions.
          */
-        void operator-(const ocf::vec<T> &input)
+        void operator-(const  std::vector<T> &input)
         {
             if (input.empty() || list.empty())
                 return;

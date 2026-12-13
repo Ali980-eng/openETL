@@ -7,16 +7,16 @@
 #include <iostream>
 #include <stdexcept>
 #include <algorithm>
-
-#include "cformat/structure.h"
-#include "cformat/types.h"
+#include <functional>
+#include <vector>
+#include <unordered_map>
 
 #pragma once
 #ifndef ETL___FUNCTION_HPP
 #define ETL___FUNCTION_HPP
 
 namespace etl {
-    size_t to_hash(const ocf::str& s) {
+    size_t to_hash(const std::string& s) {
         short shift = 0;
         size_t xor_val = 1;
         size_t result = 0;
@@ -38,10 +38,10 @@ namespace etl {
      * @return A new vector containing the elements in reverse order.
      */
     template <typename T>
-    ocf::vec<T> reverse(const ocf::vec<T> &input) noexcept
+     std::vector<T> reverse(const  std::vector<T> &input) noexcept
     {
-        if(input.empty()) return ocf::vec<T>();
-        ocf::vec<T> result;
+        if(input.empty()) return  std::vector<T>();
+         std::vector<T> result;
         for(iter_high(i, input.size())) {
             result.push_back(input[i - 1]);
         }
@@ -54,10 +54,10 @@ namespace etl {
      * @return A new 2D vector containing the elements in reverse order.
      */
     template <typename T>
-    ocf::vec<ocf::vec<T>>& reverse_2d(const ocf::vec<ocf::vec<T>> &input) noexcept
+     std::vector< std::vector<T>>& reverse_2d(const  std::vector< std::vector<T>> &input) noexcept
     {
-        if(input.empty()) ocf::vec<ocf::vec<T>>();
-        ocf::vec<ocf::vec<T>> result;
+        if(input.empty())  std::vector< std::vector<T>>();
+         std::vector< std::vector<T>> result;
         for(iter_high(i, input.size())) {
             result.push_back(reverse_v(input[i - 1]));
         }
@@ -70,10 +70,10 @@ namespace etl {
      * @return A new 3D vector containing the elements in reverse order.
      */
     template <typename T>
-    ocf::vec<ocf::vec<ocf::vec<T>>>& reverse_3d(const ocf::vec<ocf::vec<ocf::vec<T>>> &input) noexcept
+     std::vector< std::vector< std::vector<T>>>& reverse_3d(const  std::vector< std::vector< std::vector<T>>> &input) noexcept
     {
-        if(input.empty()) return ocf::vec<ocf::vec<ocf::vec<T>>>();
-        ocf::vec<ocf::vec<ocf::vec<T>>> result;
+        if(input.empty()) return  std::vector< std::vector< std::vector<T>>>();
+         std::vector< std::vector< std::vector<T>>> result;
         for(iter_high(i, input.size())) {
             result.push_back(reverse_v(input[i - 1]));
         }
@@ -85,7 +85,7 @@ namespace etl {
      * @param terms The index n of the last Fibonacci number to include (inclusive).
      * @return A vector containing F(0) to F(n), with (terms + 1) elements.
      */
-    ocf::vec<size_t> FibonacciSequence(uint8_t terms) noexcept
+     std::vector<size_t> FibonacciSequence(uint8_t terms) noexcept
     {
         if(terms <= 0) {
             return {};
@@ -96,7 +96,7 @@ namespace etl {
         if(terms == 2) {
             return {0, 1};
         }
-        ocf::vec<size_t> Fibonacci = {0, 1};
+         std::vector<size_t> Fibonacci = {0, 1};
         for(uint8_t i = 2; i <= terms; i++)
         {
             if(Fibonacci[i - 1] > LLONG_MAX - Fibonacci[i - 2]) {
@@ -113,7 +113,7 @@ namespace etl {
      * @return Index of the last element (vec.size() - 1), or -1 if the vector is empty.
      */
     template <typename T>
-    size_t end(const ocf::vec<T> &input) noexcept
+    size_t end(const  std::vector<T> &input) noexcept
     {
         if(input.empty()) return 0;
         return input.size() - 1;
@@ -127,7 +127,7 @@ namespace etl {
      * @return true if the vectors have the same size and elements in the same order; false otherwise.
      */
     template <typename T>
-    bool isEqual(const ocf::vec<T> &in1, const ocf::vec<T> &in2) noexcept
+    bool isEqual(const  std::vector<T> &in1, const  std::vector<T> &in2) noexcept
     {
         if(in1.empty() && in2.empty()) return true;
         if(in1.size() != in2.size()) return false;
@@ -148,17 +148,17 @@ namespace etl {
      * @param input The input vector from which to extract the subvector.
      * @param start The starting index of the subvector (inclusive).
      * @param end The ending index of the subvector (inclusive).
-     * @return ocf::vec<T> The resulting subvector containing elements from `start` to `end`.
+     * @return  std::vector<T> The resulting subvector containing elements from `start` to `end`.
      *
      * @note this function is noexcept.
      */
     template <typename T>
-    ocf::vec<T> sub(const ocf::vec<T> &input, size_t start, size_t end)
+     std::vector<T> sub(const  std::vector<T> &input, size_t start, size_t end)
     {
-        if(v.empty()) return ocf::vec<T>();
+        if(v.empty()) return  std::vector<T>();
         if(end >= input.size()) end = input.length();
-        ocf::vec<T> result;
-        for(iter_in_range(i, start, end, 1)) {
+         std::vector<T> result;
+        for(size_t i = start; i < end; i++) {
             result.push_back(input[i]);
         }
         return result;
@@ -179,12 +179,12 @@ namespace etl {
      * @note this function is noexcept.
      */
     template <typename T>
-    ocf::vec<ocf::vec<T>> sub_2d(
-        const ocf::vec<ocf::vec<T>> &input, 
+     std::vector< std::vector<T>> sub_2d(
+        const  std::vector< std::vector<T>> &input, 
         const std::unordered_map<size_t, size_t> indexs) noexcept
     {
-        if(v.empty()) return ocf::vec<ocf::vec<T>>();
-        ocf::vec<ocf::vec<T>> result;
+        if(v.empty()) return  std::vector< std::vector<T>>();
+         std::vector< std::vector<T>> result;
         for(auto loop : indexs) {
             result.push_back(sub(input, loop.first, loop.second))
         }
@@ -200,11 +200,11 @@ namespace etl {
      * @return A new 2D vector with the specified row removed.
      */
     template <typename T>
-    ocf::vec<ocf::vec<T>> erase_row(const ocf::vec<ocf::vec<T>> &input, int index)
+     std::vector< std::vector<T>> erase_row(const  std::vector< std::vector<T>> &input, int index)
     {
         if(index > static_cast<int>(v.size()) || index < 0)
             throw std::out_of_range("the vector erase index is begger than the vector size or is equal or less than zero");
-        ocf::vec<ocf::vec<T>> result;
+         std::vector< std::vector<T>> result;
         for(iter_less(i, v.size()))
         {
             if(static_cast<int>(i) == index)
@@ -223,19 +223,19 @@ namespace etl {
      * @tparam T The type of the elements in the 2D vector.
      * @param input The input 2D vector from which a column will be removed.
      * @param index The zero-based index of the column to remove.
-     * @return ocf::vec<ocf::vec<T>> A new 2D vector with the specified column removed from each row.
+     * @return  std::vector< std::vector<T>> A new 2D vector with the specified column removed from each row.
      *
      * @note If no columns are erased due to incorrect indexing, a message is printed to std::cout.
      */
     template <typename T>
-    ocf::vec<ocf::vec<T>> erase_column(const ocf::vec<ocf::vec<T>> &input, size_t index)
+     std::vector< std::vector<T>> erase_column(const  std::vector< std::vector<T>> &input, size_t index)
     {
         if(input.empty()) return input;
         if(index > input.size()) {
             std::cerr << "Out Of Range indexing" << '\n';
             return input;
         }
-        ocf::vec<ocf::vec<T>> result;
+         std::vector< std::vector<T>> result;
         int erase_count = 0;
         for(iter_less(i, v.size()))
         {
@@ -269,8 +269,8 @@ namespace etl {
      * @note This function depends on the existence of `erase_row` and `erase_column` helper functions.
      */
     template <typename T>
-    ocf::vec<ocf::vec<T>> erase_row_column(
-        const ocf::vec<ocf::vec<T>> &input, 
+     std::vector< std::vector<T>> erase_row_column(
+        const  std::vector< std::vector<T>> &input, 
         size_t i, size_t j) noexcept
     {
         if(input.empty()) return input;
@@ -278,7 +278,7 @@ namespace etl {
             std::cerr << "Out of Range indexing" << '\n';
             return input;
         }
-        ocf::vec<ocf::vec<T>> result_v = erase_row<T>(input, i);
+         std::vector< std::vector<T>> result_v = erase_row<T>(input, i);
         return erase_column<T>(result_v, j);
     }
 
@@ -290,18 +290,18 @@ namespace etl {
      * @tparam T1 The target type to which the elements will be cast.
      * @param T2 The source type of the elements in the input vector.
      * @note This function assumes that the static_cast from T2 to T1 is valid for all elements in the input vector. If the cast is not valid, it may result in undefined behavior.
-     * @see ocf::vec, static_cast
+     * @see  std::vector, static_cast
      * @example
-     * ocf::vec<int> intVec = {1, 2, 3};
-     * ocf::vec<double> doubleVec = vector_cast<double>(intVec); // doubleVec will contain {1.0, 2.0, 3.0}
-     * ocf::vec<ocf::vec<int>> intVec2D = {{1, 2}, {3, 4}};
-     * ocf::vec<ocf::vec<double>> doubleVec2D = vector_cast<double>(intVec2D); // doubleVec2D will contain {{1.0, 2.0}, {3.0, 4.0}}
+     *  std::vector<int> intVec = {1, 2, 3};
+     *  std::vector<double> doubleVec = vector_cast<double>(intVec); // doubleVec will contain {1.0, 2.0, 3.0}
+     *  std::vector< std::vector<int>> intVec2D = {{1, 2}, {3, 4}};
+     *  std::vector< std::vector<double>> doubleVec2D = vector_cast<double>(intVec2D); // doubleVec2D will contain {{1.0, 2.0}, {3.0, 4.0}}
      */
     template <typename T1, typename T2>
-    ocf::vec<T1> vector_cast(const ocf::vec<T2> &input) noexcept
+     std::vector<T1> vector_cast(const  std::vector<T2> &input) noexcept
     {
-        ocf::vec<T1> result;
-        for(iter_less(i, input.size()))
+         std::vector<T1> result;
+        for(size_t i = 0; i < input.size(); i++)
             result.push_back(static_cast<T1>(input[i]));
         return result;
     }
@@ -314,18 +314,18 @@ namespace etl {
      * @tparam T1 The target type to which the elements will be cast.
      * @param T2 The source type of the elements in the input 2D vector.
      * @note This function assumes that the static_cast from T2 to T1 is valid for all elements in the input 2D vector. If the cast is not valid, it may result in undefined behavior.
-     * @see ocf::vec, static_cast
+     * @see  std::vector, static_cast
      * @example
-     * ocf::vec<ocf::vec<int>> intVec2D = {{1, 2}, {3, 4}};
-     * ocf::vec<ocf::vec<double>> doubleVec2D = vector_cast<double>(intVec2D); // doubleVec2D will contain {{1.0, 2.0}, {3.0, 4.0}}
-     * ocf::vec<ocf::vec<ocf::vec<int>>> intVec3D = {{{1, 2}, {3, 4}}, {{5, 6}, {7, 8}}};
-     * ocf::vec<ocf::vec<ocf::vec<double>>> doubleVec3D = vector_cast<double>(intVec3D); // doubleVec3D will contain {{{1.0, 2.0}, {3.0, 4.0}}, {{5.0, 6.0}, {7.0, 8.0}}}
+     *  std::vector< std::vector<int>> intVec2D = {{1, 2}, {3, 4}};
+     *  std::vector< std::vector<double>> doubleVec2D = vector_cast<double>(intVec2D); // doubleVec2D will contain {{1.0, 2.0}, {3.0, 4.0}}
+     *  std::vector< std::vector< std::vector<int>>> intVec3D = {{{1, 2}, {3, 4}}, {{5, 6}, {7, 8}}};
+     *  std::vector< std::vector< std::vector<double>>> doubleVec3D = vector_cast<double>(intVec3D); // doubleVec3D will contain {{{1.0, 2.0}, {3.0, 4.0}}, {{5.0, 6.0}, {7.0, 8.0}}}
      */
     template <typename T1, typename T2>
-    ocf::vec<ocf::vec<T1>> vector_cast(const ocf::vec<ocf::vec<T2>> &input) noexcept
+     std::vector< std::vector<T1>> vector_cast(const  std::vector< std::vector<T2>> &input) noexcept
     {
-        ocf::vec<ocf::vec<T1>> result;
-        for(iter_less(i, input.size()))
+         std::vector< std::vector<T1>> result;
+        for(size_t i = 0; i < input.size(); i++)
             result.push_back(vector_cast<T1, T2>(input[i]));
         return result;
     }
@@ -338,17 +338,17 @@ namespace etl {
      * @tparam T1 The target type to which the elements will be cast.
      * @param T2 The source type of the elements in the input 3D vector.
      * @note This function assumes that the static_cast from T2 to T1 is valid for all elements in the input 3D vector. If the cast is not valid, it may result in undefined behavior.
-     * @see ocf::vec, static_cast
+     * @see  std::vector, static_cast
      * @example
-     * ocf::vec<ocf::vec<ocf::vec<int>>> intVec3D = {{{
+     *  std::vector< std::vector< std::vector<int>>> intVec3D = {{{
      * 1, 2}, {3, 4}}, {{5, 6}, {7, 8}}};
-     * ocf::vec<ocf::vec<ocf::vec<double>>> doubleVec3D = vector_cast<double>(intVec3D); // doubleVec3D will contain {{{1.0, 2.0}, {3.0, 4.0}}, {{5.0, 6.0}, {7.0, 8.0}}}
+     *  std::vector< std::vector< std::vector<double>>> doubleVec3D = vector_cast<double>(intVec3D); // doubleVec3D will contain {{{1.0, 2.0}, {3.0, 4.0}}, {{5.0, 6.0}, {7.0, 8.0}}}
      */
     template <typename T1, typename T2>
-    ocf::vec<ocf::vec<ocf::vec<T1>>> vector_cast(const ocf::vec<ocf::vec<ocf::vec<T2>>> &input) noexcept
+     std::vector< std::vector< std::vector<T1>>> vector_cast(const  std::vector< std::vector< std::vector<T2>>> &input) noexcept
     {
-        ocf::vec<ocf::vec<ocf::vec<T1>>> result;
-        for(iter_less(i, input.size()))
+         std::vector< std::vector< std::vector<T1>>> result;
+        for(size_t i = 0; i < input.size(); i++)
             result.push_back(vector_cast<T1, T2>(input[i]));
         return result;
     }
@@ -365,14 +365,14 @@ namespace etl {
      * @note If the vector is empty, the function will return size_t() immediately. The function does not perform bounds checking on the `start` and `end` parameters, so it is the caller's responsibility to ensure they are within valid ranges.
      */
     template <typename T>
-    size_t where(const ocf::vec<T> &input, const T &element,
+    size_t where(const  std::vector<T> &input, const T &element,
                 size_t end = 0, size_t start = 0) noexcept
     {
         if(input.empty())
             return size_t();
         if(end == 0 || end > input.length())
             end = input.length();
-        for(iter_in_range(i, start, end, 1))
+        for(size_t i = start; i < end; i++)
         {
             if(input[i] == element)
                 return i;
@@ -392,12 +392,12 @@ namespace etl {
      * @note If the vector is empty, the function will return false immediately. The function does not perform bounds checking on the `start` and `end` parameters, so it is the caller's responsibility to ensure they are within valid ranges.
      */
     template <typename T>
-    bool exist(const ocf::vec<T> &input, const T &element,
+    bool exist(const  std::vector<T> &input, const T &element,
             size_t end = 0, size_t start = 0) noexcept
     {
         if(end == 0 || end > input.size())
             end = input.size();
-        for(iter_in_range(i, start, end, 1))
+        for(size_t i = start; i < end; i++)
         {
             if(input[i] == element)
                 return true;
@@ -429,14 +429,14 @@ namespace etl {
      *
      * @note The input matrix is modified and returned in its transformed state.
      */
-    ocf::vec<ocf::vec<double>> gauss_jordan(ocf::vec<ocf::vec<double>> input, size_t &status)
+     std::vector< std::vector<double>> gauss_jordan( std::vector< std::vector<double>> input, size_t &status)
     {
         if(input.empty()) {
             status = 4;
             return input;
         }
         status = 0;
-        for(iter_less(i, input.size()))
+        for(size_t i = 0; i < input.size(); i++)
         {
             if(input[i][i] == 0)
             {
@@ -450,7 +450,7 @@ namespace etl {
                 }
                 std::swap(input[i], input[i + c]);
             }
-            for(iter_less(j, input.size()))
+            for(size_t j = 0; j < input.size(); j++)
             {
                 if(i != j)
                 {
@@ -463,10 +463,10 @@ namespace etl {
         if(status == 1)
         {
             status = 3;
-            for(iter_less(i, input.size()))
+            for(size_t i = 0; i < input.size(); i++)
             {
                 double sum = 0;
-                for(iter_less(j, input.size()))
+                for(size_t j = 0; j < input.size(); j++)
                     sum += input[i][j];
                 if(sum == input[i][input.size()])
                     status = 2;
@@ -478,13 +478,13 @@ namespace etl {
     /**
      * @brief Generates a string consisting of a specified number of newline characters.
      * @param input The number of newline characters to include in the resulting string. Defaults to 1 if not provided.
-     * @return A ocf::str object containing n newline characters ('\n'). If n is 0, an empty string is returned.
+     * @return A std::string object containing n newline characters ('\n'). If n is 0, an empty string is returned.
      * @note The function is marked as noexcept, indicating that it guarantees not to throw exceptions
      */
-    const ocf::str& new_lines(size_t input = 1) noexcept
+    const std::string& new_lines(size_t input = 1) noexcept
     {
-        ocf::str result;
-        for(iter_less(i, input))
+        std::string result;
+        for(size_t i = 0; i < input; i++)
             result += '\n';
         return result;
     }
@@ -492,13 +492,13 @@ namespace etl {
     /**
      * @brief Generates a string consisting of a specified number of tab characters.
      * @param input The number of tab characters to include in the resulting string. Defaults to 1 if not provided.
-     * @return A ocf::str object containing n tab characters ('\t'). If n is 0, an empty string is returned.
+     * @return A std::string object containing n tab characters ('\t'). If n is 0, an empty string is returned.
      * @note The function is marked as noexcept, indicating that it guarantees not to throw exceptions
      */
-    const ocf::str& Tabs(size_t input = 1) noexcept
+    const std::string& Tabs(size_t input = 1) noexcept
     {
-        ocf::str result;
-        for(iter_less(i, input))
+        std::string result;
+        for(size_t i = 0; i < input; i++)
             result += '\t';
         return result;
     }
@@ -517,7 +517,7 @@ namespace etl {
      * @return The index of the last character (which is input.size() - 1) if the string is not empty.
      *         Returns 0 (converted to the maximum size_t value) if the string is empty.
      */
-    size_t last_index(const ocf::str &input) noexcept
+    size_t last_index(const std::string &input) noexcept
     {
         return input.empty() ? 0 : input.size() - 1;
     }
@@ -536,7 +536,7 @@ namespace etl {
      * @return The last character of the string input.
      *         Returns the null character ('\\0') if the string is empty.
      */
-    char last_element(const ocf::str &input) noexcept
+    char last_element(const std::string &input) noexcept
     {
         return input.empty() ? '\0' : input[last_index(input)];
     }
@@ -551,18 +551,18 @@ namespace etl {
      *              Passed by constant reference for efficiency.
      * @param index The zero-based index of the character to be removed from the string.
      *
-     * @return A new ocf::str object containing all characters of input except the one at the specified index.
+     * @return A new std::string object containing all characters of input except the one at the specified index.
      * 
      * @note The function implements character removal by iterating over the input string and skipping the character at the specified index.
      */
-    ocf::str remove(const ocf::str &input, size_t index) noexcept
+    std::string remove(const std::string &input, size_t index) noexcept
     {
         if(index >= input.size()) {
             std::cerr << "out of range indexing" << '\n';
             return input;
         }
-        ocf::str result;
-        for(iter_less(i, input.size()))
+        std::string result;
+        for(size_t i = 0; i < input.size(); i++)
         {
             if(i != index)
                 result += input[i];
@@ -585,12 +585,12 @@ namespace etl {
      *              Passed by constant reference.
      * @param rmch  The character whose occurrences should be removed from the string.
      *
-     * @return A new ocf::str object that is a copy of s with all
+     * @return A new std::string object that is a copy of s with all
      *         instances of character c removed.
      */
-    ocf::str& remove(const ocf::str &input, char rmch) noexcept
+    std::string& remove(const std::string &input, char rmch) noexcept
     {
-        ocf::str result;
+        std::string result;
         for(char lc : input)
         {
             if(lc != rmch)
@@ -615,15 +615,15 @@ namespace etl {
      *
      * @param input The input string to filter.
      *              Passed by constant reference.
-     * @param filter A ocf::func object (predicate) that takes a char and returns bool.
+     * @param filter A std::function object (predicate) that takes a char and returns bool.
      *               The character is removed if this function returns true.
      *
-     * @return A new ocf::str object containing only the characters from input
+     * @return A new std::string object containing only the characters from input
      *         that did not satisfy the predicate filter (i.e., for which filter(c) was false).
      */
-    ocf::str& remove(const ocf::str &input, ocf::func<bool(char)> filter) noexcept
+    std::string& remove(const std::string &input, std::function<bool(char)> filter) noexcept
     {
-        ocf::str result;
+        std::string result;
         for(char c : input)
         {
             if(!filter(c))
@@ -644,18 +644,18 @@ namespace etl {
      * @param start The zero-based index of the first character to include in the substring (inclusive).
      * @param end   The zero-based index of the last character to include in the substring (inclusive).
      *
-     * @return A new ocf::str object representing the desired substring.
+     * @return A new std::string object representing the desired substring.
      *         Returns an empty string if start equals end.
      *
      * @note Unlike many standard library functions, this function treats the end as **inclusive**.
      */
-    ocf::str sub_str(const ocf::str &input, size_t start, size_t end)
+    std::string sub_str(const std::string &input, size_t start, size_t end)
     {
         if(start >= input.size() || end >= input.size()) return input;
         if(start > end) return input;
-        if(start == end) return ocf::str("");
-        ocf::str result;
-        for(iter_in_range(i, start, end, 1))
+        if(start == end) return std::string("");
+        std::string result;
+        for(size_t i = start; i < end; i++)
             result += input[i];
         return result;
     }
@@ -672,28 +672,28 @@ namespace etl {
      *               Passed by constant reference.
      * @param input2 The substring to be located and removed. Passed by constant reference.
      *
-     * @return       A new ocf::str object:
+     * @return       A new std::string object:
      *               - If input2 is empty, it returns input1 unchanged.
      *               - If input2 is not found in input1, it returns input1 unchanged.
      *               - Otherwise, it returns input1 with the first occurrence of input2 removed.
      *
-     * @note         The implementation uses ocf::str::find() to locate the
-     *               substring and ocf::str::append() to efficiently construct
+     * @note         The implementation uses std::string::find() to locate the
+     *               substring and std::string::append() to efficiently construct
      *               the result without the removed segment.
      */
-    ocf::str remove(const ocf::str &input1, const ocf::str &input2) noexcept
+    std::string remove(const std::string &input1, const std::string &input2) noexcept
     {
         if(input2.empty())
             return input1;
         if(input2.size() > input1.size())
             return input2;
         size_t pos = input1.find(input2);
-        if(pos == ocf::str::npos)
+        if(pos == std::string::npos)
             return input1;
-        ocf::str result;
+        std::string result;
         result.reserve(input1.size() - input2.size());
         result.append(input1, 0, pos);
-        result.append(input1, pos + input2.size(), ocf::str::npos);
+        result.append(input1, pos + input2.size(), std::string::npos);
         return result;
     }
 
@@ -712,14 +712,14 @@ namespace etl {
      * @param input The input string to be reversed. Passed by constant reference
      *             for efficiency.
      *
-     * @return     A new ocf::str object which is the reverse of the input string s.
+     * @return     A new std::string object which is the reverse of the input string s.
      */
-    ocf::str reverse(const ocf::str &input) noexcept
+    std::string reverse(const std::string &input) noexcept
     {
         if(input.empty())
             return input;
-        ocf::str result;
-        for(iter_high(i, input.length()))
+        std::string result;
+        for(size_t i = input.length(); i != 0; i--)
             result += input[i - 1];
         return result;
     }
@@ -743,14 +743,14 @@ namespace etl {
      *             This index must be a valid position within the current string
      *             (i.e., 0 <= index < s.size()).
      *
-     * @return     A new ocf::str object with the character value inserted.
+     * @return     A new std::string object with the character value inserted.
      */
-    ocf::str insert(const ocf::str &input, char value, size_t index)
+    std::string insert(const std::string &input, char value, size_t index)
     {
         if(index >= input.size())
             return input;
-        ocf::str result;
-        for(iter_less(i, input.size()))
+        std::string result;
+        for(size_t i = 0; i < input.size(); i++)
         {
             if(i == index)
             {
@@ -777,7 +777,7 @@ namespace etl {
      * @param second The zero-based index of the second character to be involved
      *              in the swap operation.
      *
-     * @return       A new ocf::str object with the characters at first
+     * @return       A new std::string object with the characters at first
      *               and second indices swapped.
      *
      * @throws       std::out_of_range     If either first or second index is
@@ -786,14 +786,14 @@ namespace etl {
      * @throws       std::invalid_argument If the first and second indices are
      *                                     identical, as no swap is necessary.
      */
-    ocf::str swap(const ocf::str &s, size_t first, size_t second)
+    std::string swap(const std::string &s, size_t first, size_t second)
     {
         if(first < 0 || second < 0 || second >= s.size() || second >= s.size())
             throw std::out_of_range("the first or secend is bigger or less than zero");
         if(first == second)
             throw std::invalid_argument("can not swap in the same index for first and second");
-        ocf::str result;
-        for(iter_less(i, s.length()))
+        std::string result;
+        for(size_t i = 0; i < s.length(); i++)
         {
             if(i == first)
                 result += s[second];
@@ -821,14 +821,14 @@ namespace etl {
      * @param removed  The character to be found and replaced within the string.
      * @param inserted The new character that will substitute all instances of removed.
      *
-     * @return       A new ocf::str object with all occurrences of removed
+     * @return       A new std::string object with all occurrences of removed
      *               replaced by inserted. Returns s if removed and inserted are the same.
      */
-    ocf::str replace(const ocf::str &s, char removed, char inserted) noexcept
+    std::string replace(const std::string &s, char removed, char inserted) noexcept
     {
         if(removed == inserted)
             return s;
-        ocf::str result;
+        std::string result;
         for(char c : s)
         {
             if(c == removed)
@@ -857,15 +857,15 @@ namespace etl {
      *
      * @param s     The input string to be capitalized. Passed by constant reference.
      *
-     * @return     A new ocf::str object with its first character capitalized.
+     * @return     A new std::string object with its first character capitalized.
      *             Returns the original string if it is empty or if the first character
      *             is already uppercase or non-alphabetic.
      */
-    ocf::str capitalize(const ocf::str &s) noexcept
+    std::string capitalize(const std::string &s) noexcept
     {
         if(s.empty())
             return s;
-        ocf::str result;
+        std::string result;
         if(std::islower(s[0]))
             result += (s[0] - ' ');
         else
@@ -895,17 +895,17 @@ namespace etl {
      * @param to_lower If true, all uppercase letters are converted to lowercase.
      *                 If false, all lowercase letters are converted to uppercase.
      *
-     * @return       A new ocf::str object:
+     * @return       A new std::string object:
      *               - The converted string if all characters are alphabetic.
      *               - The original string if it is empty.
      *               - The string literal "convert error: wrong input form" if a
      *                 non-alphabetic character is encountered.
      */
-    ocf::str convert(const ocf::str &s, bool to_lower) noexcept
+    std::string convert(const std::string &s, bool to_lower) noexcept
     {
         if(s.empty())
             return s;
-        ocf::str result;
+        std::string result;
         if(to_lower)
         {
             for(char c : s)
@@ -953,13 +953,13 @@ namespace etl {
      *
      * @param s     The input string to be standardized. Passed by constant reference.
      *
-     * @return     A new ocf::str object formatted as a standard word (Title Case).
+     * @return     A new std::string object formatted as a standard word (Title Case).
      */
-    ocf::str standard_word(const ocf::str &s) noexcept
+    std::string standard_word(const std::string &s) noexcept
     {
         if(s.empty())
             return s;
-        ocf::str result = convert(s, true);
+        std::string result = convert(s, true);
         return capitalize(result);
     }
 
@@ -984,16 +984,16 @@ namespace etl {
      *
      * @param s     The input string to be separated. Passed by constant reference.
      *
-     * @return     A ocf::vec<ocf::str> containing the separated substrings.
+     * @return     A  std::vector<std::string> containing the separated substrings.
      *             Returns an empty vector if the input string is empty.
      */
-    ocf::vec<ocf::str> split(const ocf::str &s, char c = ' ') noexcept
+     std::vector<std::string> split(const std::string &s, char c = ' ') noexcept
     {
         if(s.empty())
             return {};
-        ocf::vec<ocf::str> result;
-        ocf::str temp;
-        for(iter_less(i, s.length()))
+         std::vector<std::string> result;
+        std::string temp;
+        for(size_t i = 0; i < s.length(); i++)
         {
             if(s[i] == c || i == s.size() - 1)
             {
@@ -1015,12 +1015,12 @@ namespace etl {
      * @return Returns true if the character c is found within the specified range of the string s; otherwise, returns false. If end is 0, the search will include the entire string.
      * @note The function is marked as noexcept, indicating that it guarantees not to throw exceptions. If end is 0, it will be set to the length of the string s, allowing the search to cover the entire string. The function iterates through the specified range of the string and checks for the presence of the character c.
      */
-    bool exist(const ocf::str &s, char c,
+    bool exist(const std::string &s, char c,
             size_t end = 0, size_t start = 0) noexcept
     {
         if(end == 0)
             end = s.length();
-        for(iter_in_range(i, start, end, 1))
+        for(size_t i = start; i < end; i++)
         {
             if(s[i] == c)
                 return true;
@@ -1035,7 +1035,7 @@ namespace etl {
      * @return Returns true if the substring input2 is found within the string input1; otherwise, returns false. The function compares the characters of input1 and input2 to determine if input2 is a contiguous sequence within input1.
      * @note The function is marked as noexcept, indicating that it guarantees not to throw exceptions. The implementation iterates through the characters of input1 and checks for a sequence that matches input2. If a matching sequence is found, the function returns true; if the end of input1 is reached without finding input2, it returns false.
      */
-    bool exist(const ocf::str &input1, const ocf::str &input2) noexcept
+    bool exist(const std::string &input1, const std::string &input2) noexcept
     {
         size_t ll = size_t(), il = size_t();
         // ll: loop length, il: if length
@@ -1051,7 +1051,7 @@ namespace etl {
         }
         bool seq = bool();
         size_t j = 0;
-        for(iter_less(i, ll))
+        for(size_t i = 0; i < ll; i++)
         {
             if(seq && input1[i] == input2[j])
             {
@@ -1080,7 +1080,7 @@ namespace etl {
      * @return A pair of indices (start, end) indicating the position of the substring input2 within input1. If input2 is not found, both indices will be 0.
      * @note The function is marked as noexcept, indicating that it guarantees not to throw exceptions. The implementation iterates through the characters of input1 and checks for a sequence that matches input2. If a matching sequence is found, the function returns the indices; if the end of input1 is reached without finding input2, it returns a pair of zeros.
      */
-    std::pair<size_t, size_t> where(const ocf::str &input1, const ocf::str &input2)
+    std::pair<size_t, size_t> where(const std::string &input1, const std::string &input2)
     {
         size_t ll = size_t(), cl = size_t();
         if(input1.length() > input2.length())
@@ -1101,7 +1101,7 @@ namespace etl {
         std::pair<size_t, size_t> result;
         bool sequence = bool();
         size_t j = 0;
-        for(iter_less(i, ll))
+        for(size_t i = 0; i < ll; i++)
         {
             if(input1[i] == input2[j] && sequence)
             {
@@ -1138,13 +1138,13 @@ namespace etl {
      * the string s. If end is 0, the search will include the entire string. If the character is not found, an empty vector is returned.
      * @note The function is marked as noexcept, indicating that it guarantees not to throw exceptions
      */
-    ocf::vec<size_t> where(const ocf::str &s, char c,
+     std::vector<size_t> where(const std::string &s, char c,
                             size_t end = 0, size_t start = 0)
     {
-        ocf::vec<size_t> result;
+         std::vector<size_t> result;
         if(end == 0)
             end = s.length();
-        for(iter_in_range(i, start, end, 1))
+        for(size_t i = start; i < end; i++)
         {
             if(c == s[i])
                 result.push_back(i);
@@ -1161,14 +1161,14 @@ namespace etl {
      * @return The index of the first occurrence of the character c within the specified range of the string s. If end is 0, the search will include the entire string. If the character is not found, 0 is returned, and an error message is printed to std::cerr.
      * @note The function is marked as noexcept, indicating that it guarantees not to throw exceptions. The implementation iterates through the specified range of the string and checks for the presence of the character c. If found, it returns the index; if not found, it prints an error message and returns 0.
      */
-    size_t where_first(const ocf::str &s, char c,
+    size_t where_first(const std::string &s, char c,
                     size_t end = 0, size_t start = 0) noexcept
     {
         if(s.empty())
             return 0;
         if(end == 0)
             end = s.length();
-        for(iter_in_range(i, start, end, 1))
+        for(size_t i = start; i < end; i++)
         {
             if(s[i] == c)
                 return i;
@@ -1200,15 +1200,15 @@ namespace etl {
      * @param s     The input string (sentence or phrase) to be formatted.
      *             Passed by constant reference.
      *
-     * @return     A new ocf::str object formatted in Title Case.
+     * @return     A new std::string object formatted in Title Case.
      */
-    ocf::str standard_form(const ocf::str &s) noexcept
+    std::string standard_form(const std::string &s) noexcept
     {
         if(s.empty())
             return s;
-        ocf::vec<ocf::str> vs = split(s);
-        ocf::str result;
-        for(iter_less(i, vs.size()))
+         std::vector<std::string> vs = split(s);
+        std::string result;
+        for(size_t i = 0; i < vs.size(); i++)
         {
             result += standard_word(vs[i]);
             if(i != vs.size() - 1)
@@ -1242,7 +1242,7 @@ namespace etl {
      * @return       A long long representing the sum of the initial start value
      *               and the character code values of all characters in s.
      */
-    size_t sum_chars(const ocf::str &s, size_t start = 0) noexcept
+    size_t sum_chars(const std::string &s, size_t start = 0) noexcept
     {
         if(s.empty())
             return 0;
@@ -1280,7 +1280,7 @@ namespace etl {
      *               and the character code values of all characters in s. Returns 0
      *               if the string is empty.
      */
-    size_t mult_chars(const ocf::str &s, size_t start = 1) noexcept
+    size_t mult_chars(const std::string &s, size_t start = 1) noexcept
     {
         if(s.empty())
             return 0;
@@ -1334,9 +1334,9 @@ namespace etl {
     /// @return A new string with each character shifted by the specified amount.
     /// @note This function does not throw exceptions (noexcept).
     /// @see shift_char
-    ocf::str& shift_string(const ocf::str &input, int shift) noexcept
+    std::string& shift_string(const std::string &input, int shift) noexcept
     {
-        ocf::str result;
+        std::string result;
         for(char c : input)
             result += shift_char(c, shift);
         return result;
@@ -1358,9 +1358,9 @@ namespace etl {
      *
      * @see shift_char(char, int8_t)
      */
-    ocf::str& unshift_string(const ocf::str &input, int8_t shift) noexcept
+    std::string& unshift_string(const std::string &input, int8_t shift) noexcept
     {
-        ocf::str result;
+        std::string result;
         for(char c : input)
             result += shift_char(c, -shift);
         return result;
@@ -1370,17 +1370,17 @@ namespace etl {
 
     inline char to_upper(char input) noexcept { return (char)std::toupper(input); }
 
-    inline ocf::str& to_lower(const ocf::str &s) noexcept
+    inline std::string& to_lower(const std::string &s) noexcept
     {
-        ocf::str result;
+        std::string result;
         for(char c : s) {
             result += (char)std::tolower(c);
         }
         return result;
     }
 
-    inline ocf::str& to_upper(const ocf::str &s) noexcept {
-        ocf::str result;
+    inline std::string& to_upper(const std::string &s) noexcept {
+        std::string result;
         for(char c : s) {
             result += (char)std::toupper(c);
         }
@@ -1408,7 +1408,7 @@ namespace etl {
         }
     }
 
-    inline bool is_valid_int(const ocf::str& input, char numSystem = 'd') {
+    inline bool is_valid_int(const std::string& input, char numSystem = 'd') {
         if(input.empty()) return false;
         for(char c : input) {
             if(!is_digit(c, numSystem)) return false;
@@ -1416,7 +1416,7 @@ namespace etl {
         return true;
     }
 
-    inline bool is_valid_float(const ocf::str& input, char numSystem = 'd') noexcept {
+    inline bool is_valid_float(const std::string& input, char numSystem = 'd') noexcept {
         if(input.empty()) return false;
         if((input.length() == 1 && input[0] == '.') || 
             input[0] == '.') return false;

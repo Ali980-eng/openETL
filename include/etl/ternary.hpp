@@ -10,7 +10,7 @@
  * @author Ali Lafi
  */
 
-#include "cformat/structure.h"
+ 
 
 #pragma once
 #ifndef ETL___TERNARY_HPP

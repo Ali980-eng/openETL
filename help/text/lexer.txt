@@ -1,7 +1,7 @@
 LIBRARY OVERVIEW
 ================
 This library provides a `lexer` class that processes lines of input. It 
-uses a tokenizer and an ocf::vec container to split the input into 
+uses a tokenizer and an  std::vector container to split the input into 
 which are then managed by the lexer.
 
 OBJECTS & DATA STRUCTURES
@@ -21,14 +21,14 @@ Object: lexer
 --------------
 Description of what this object represents and its purpose:
 - Manages a tokenizer for splitting an input string into tokenized lines.
-- Uses ocf::vec<ocf::str> to store the split-up lines as separate 
+- Uses  std::vector<std::string> to store the split-up lines as separate 
 facilitating easy manipulation of individual pieces of text within the 
 line.
 
 Members:
   - line_tok (tokenizer): The tokenizer used by the lexer to break down 
 each line of input into tokens.
-  - split_line (ocf::vec<ocf::str>): A container for storing the 
+  - split_line ( std::vector<std::string>): A container for storing the 
 tokenized lines. Each element in the vector is a separate string 
 representing one or more contiguous characters from the original line 
 were identified as part of an individual token.

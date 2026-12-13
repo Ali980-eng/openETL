@@ -5,7 +5,7 @@
  * A net tracks a current node and its named neighbors. The template is declared
  * at global scope; unlike most ETL types, it is not in namespace `udt`.
  */
-#include "cformat/types.h"
+ 
 #pragma once
 #ifndef ETL___NET_HPP
 #define ETL___NET_HPP
@@ -24,9 +24,9 @@ class net
 private:
     struct node
     {
-        ocf::str name;
+        std::string name;
         T element;
-        ocf::hash_map<ocf::str, node> neighbors;
+        std::unordered_map<std::string, node> neighbors;
     };
 
     size_t number_of_node = 1;
@@ -46,12 +46,12 @@ protected:
 public:
     /// @brief Creates a network with a current node named @p n.
     /// @param n Name assigned to the initial node.
-    net(const ocf::str &n) : current.name(n) {}
+    net(const std::string &n) : current.name(n) {}
 
     /// @brief Creates a network with a named current node and initial value.
     /// @param n Name assigned to the initial node.
     /// @param e Value stored at the initial node.
-    net(const ocf::str &n, const T &e) : current.name(n), current.element(e) {}
+    net(const std::string &n, const T &e) : current.name(n), current.element(e) {}
 
     /// @brief Creates a copy of another network.
     /// @param other Network to copy.
@@ -63,7 +63,7 @@ public:
     /// @brief Moves to a neighbor of the current node when it exists.
     /// @param name Name of the neighbor to select.
     /// @note If no neighbor with this name exists, the current node is unchanged.
-    void move(const ocf::str &name)
+    void move(const std::string &name)
     {
         if (current.neighbors.contains(name))
         {
@@ -74,7 +74,7 @@ public:
     /// @brief Adds a neighbor with the given name to the current node.
     /// @param name Name of the node to add.
     /// @note Adding a neighbor whose name is already present has no effect.
-    void add_net(const ocf::str &name)
+    void add_net(const std::string &name)
     {
         if (current.neighbors.contains(name))
             return;
@@ -85,7 +85,7 @@ public:
 
     /// @brief Removes a named neighbor from the current node when present.
     /// @param name Name of the neighbor to remove.
-    void remove_net(const ocf::str &name)
+    void remove_net(const std::string &name)
     {
         if (!current.neighbors.contains(name))
             return;
@@ -98,9 +98,9 @@ public:
 
     /// @brief Returns the names of the current node's neighbors.
     /// @return A vector containing the neighbor names.
-    ocf::vec<ocf::str> list_neighbors()
+     std::vector<std::string> list_neighbors()
     {
-        ocf::vec<ocf::str> result;
+         std::vector<std::string> result;
         for (auto neighbor : current.neighbors)
         {
             result.push_back(neighbor.first);
@@ -126,9 +126,9 @@ public:
 
     /// @brief Gets the values stored at the current node's neighbors.
     /// @return A map from each neighbor name to its stored value.
-    ocf::hash_map<ocf::str, T> get_neighbors_elements()
+    std::unordered_map<std::string, T> get_neighbors_elements()
     {
-        ocf::hash_map<ocf::str, T> result;
+        std::unordered_map<std::string, T> result;
         for (auto neighbor : current.neighbors)
         {
             result[neighbor.first] = neighbor.second.element;

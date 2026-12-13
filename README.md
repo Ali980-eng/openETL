@@ -56,6 +56,15 @@ The framework relies on a centralized ecosystem structure:
 To successfully run and compile the framework along with its automation suite, you will need:
 
 * A modern compiler supporting up-to-date C/C++ standards.
+* The [openCF](https://github.com/Ali980-eng/openCF) headers, including `cformat/test.h`.
+
+The default Makefile configuration expects `openCF` next to this repository. If it
+is elsewhere, set `CFORMAT_INCLUDE` to its `include` directory when building or
+running tests, for example:
+
+```text
+make test CFORMAT_INCLUDE=../openCF/include
+```
 
 ---
 

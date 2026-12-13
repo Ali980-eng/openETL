@@ -1,5 +1,5 @@
 #include "token.hpp"
-#include "cformat/types.h"
+ 
 
 #pragma once
 #ifndef ETL___LEXER_HPP
@@ -9,7 +9,7 @@ namespace etl {
     class lexer {
         private:
         tokenizer line_tok;
-        ocf::vec<ocf::str> split_line;
+         std::vector<std::string> split_line;
 
         public:
         lexer() noexcept = default;

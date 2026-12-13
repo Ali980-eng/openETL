@@ -16,9 +16,6 @@
 #include <filesystem>
 #include <unordered_map>
 
-#include "cformat/structure.h"
-#include "cformat/types.h"
-
 #pragma once
 #ifndef ETL___FILE_HPP
 #define ETL___FILE_HPP
@@ -39,7 +36,7 @@ namespace etl {
              * @brief Constructs a txtfile_manager for managing text files in a specified directory.
              * @param dirPath The path to the directory where text files will be managed.
              */
-            file(const ocf::str &dirPath) noexcept
+            file(const std::string &dirPath) noexcept
             {
                 if (!std::filesystem::exists(directory))
                     std::filesystem::create_directories(directory);
@@ -51,7 +48,7 @@ namespace etl {
              * @param dirPath The new path to the directory where text files will be managed.
              * @details This method changes the directory where text files are managed. If the new directory does not exist, it will be created. If the directory cannot be created (e.g., due to permissions issues), an exception may be thrown by the underlying filesystem library, which should be handled by the caller if necessary.
              */
-            inline void change_directory(const ocf::str &dirPath) noexcept
+            inline void change_directory(const std::string &dirPath) noexcept
             {
                 if (!std::filesystem::exists(directory))
                     std::filesystem::create_directories(directory);
@@ -64,7 +61,7 @@ namespace etl {
              * @details This method creates a new directory at the specified path if it does not already exist. If the directory already exists, this method does nothing. If the directory cannot be created (e.g., due to permissions issues), an exception may be thrown by the underlying filesystem library, which should be handled by the caller if necessary.
              * @note This method uses the C++17 `<filesystem>` library, which provides a convenient way to work with directories and files. It is important to ensure that the C++17 standard is enabled in your project to use this functionality.
              */
-            static inline void make_directory(const ocf::str &dirPath) noexcept
+            static inline void make_directory(const std::string &dirPath) noexcept
             {
                 std::filesystem::create_directories(dirPath);
             }
@@ -75,7 +72,7 @@ namespace etl {
              * @throws std::runtime_error If the file cannot be created.
              * @details This method creates a new text file with the specified name in the managed directory. If the file already exists, it will be overwritten. If the file cannot be created (e.g., due to permissions issues), a runtime error is thrown with an appropriate message.
              */
-            void create(const ocf::str &filename)
+            void create(const std::string &filename)
             {
                 std::ofstream file(directory / filename);
                 if (!file.is_open())
@@ -90,7 +87,7 @@ namespace etl {
              * @throws std::runtime_error If the file cannot be opened for appending.
              * @details This method appends the specified content to an existing text file. If the file does not exist, it will be created. If the file cannot be opened for appending (e.g., due to permissions issues), a runtime error is thrown with an appropriate message.
              */
-            void append(const ocf::str &filename, const ocf::str &content)
+            void append(const std::string &filename, const std::string &content)
             {
                 std::ofstream file(directory / filename, std::ios::app);
                 if (!file.is_open())
@@ -106,12 +103,12 @@ namespace etl {
              * @throws std::runtime_error If the file cannot be opened for reading.
              * @details This method reads the contents of the specified text file and returns it as a string. If the file cannot be opened for reading (e.g., if it does not exist or due to permissions issues), a runtime error is thrown with an appropriate message.
              */
-            ocf::str read(const ocf::str &filename)
+            std::string read(const std::string &filename)
             {
                 std::ifstream file(directory / filename);
                 if (!file.is_open())
                     throw std::runtime_error("Failed to open file for reading: " + filename);
-                ocf::str content, line;
+                std::string content, line;
                 while (std::getline(file, line))
                     content += line + '\n';
                 file.close();
@@ -124,7 +121,7 @@ namespace etl {
              * @return True if the file exists, false otherwise.
              * @details This method checks if a text file with the specified name exists in the managed directory. It returns true if the file exists and false otherwise.
              */
-            inline bool exists(const ocf::str &filename) noexcept
+            inline bool exists(const std::string &filename) noexcept
             {
                 return std::filesystem::exists(directory / filename);
             }
@@ -135,7 +132,7 @@ namespace etl {
              * @throws std::runtime_error If the file cannot be removed.
              * @details This method removes the specified text file from the managed directory. If the file does not exist, a runtime error is thrown with an appropriate message.
              */
-            inline void remove(const ocf::str &filename)
+            inline void remove(const std::string &filename)
             {
                 if (!std::filesystem::remove(directory / filename))
                     throw std::runtime_error("Failed to remove file (maybe it doesn't exist): " + filename);
@@ -153,7 +150,7 @@ namespace etl {
              * @param fileName The name of the file to initialize.
              * @details Creates or opens a file and adds the include directive for "SDT.h" at the beginning.
              */
-            void set(const ocf::str &fileName)
+            void set(const std::string &fileName)
             {
                 std::fstream file(fileName, std::ios::in |
                                                 std::ios::out |
@@ -175,8 +172,8 @@ namespace etl {
              * @param data The char data to save.
              * @details Appends a formatted cchar() declaration with the variable name and data to the file.
              */
-            void save(const ocf::str &fileName,
-                    const ocf::str &varName,
+            void save(const std::string &fileName,
+                    const std::string &varName,
                     char data) noexcept
             {
                 std::fstream file(fileName, std::ios::in |
@@ -190,7 +187,7 @@ namespace etl {
                                             std::ios::app);
                 }
                 file << "cchar(" << varName << ", \'"
-                    << ocf::str(1, data) << "\')\n";
+                    << std::string(1, data) << "\')\n";
                 file.close();
             }
 
@@ -201,7 +198,7 @@ namespace etl {
              * @param data The short data to save.
              * @details Appends a formatted cshort() declaration with the variable name and data to the file.
              */
-            void save(const ocf::str &fileName, const ocf::str &varName, short data) noexcept
+            void save(const std::string &fileName, const std::string &varName, short data) noexcept
             {
                 std::fstream file(fileName, std::ios::in |
                                                 std::ios::out |
@@ -225,7 +222,7 @@ namespace etl {
              * @param data The int data to save.
              * @details Appends a formatted cint() declaration with the variable name and data to the file.
              */
-            void save(const ocf::str &fileName, const ocf::str &varName, int data) noexcept
+            void save(const std::string &fileName, const std::string &varName, int data) noexcept
             {
                 std::fstream file(fileName, std::ios::in |
                                                 std::ios::out |
@@ -248,7 +245,7 @@ namespace etl {
              * @param data The float data to save.
              * @details Appends a formatted cfloat() declaration with the variable name and data to the file.
              */
-            void save(const ocf::str &fileName, const ocf::str &varName, float data) noexcept
+            void save(const std::string &fileName, const std::string &varName, float data) noexcept
             {
                 std::fstream file(fileName, std::ios::in |
                                                 std::ios::out |
@@ -272,7 +269,7 @@ namespace etl {
              * @param data The double data to save.
              * @details Appends a formatted cdouble() declaration with the variable name and data to the file.
              */
-            void save(const ocf::str &fileName, const ocf::str &varName, double data) noexcept
+            void save(const std::string &fileName, const std::string &varName, double data) noexcept
             {
                 std::fstream file(fileName, std::ios::in | std::ios::out | std::ios::app);
                 if (!file.is_open())
@@ -290,7 +287,7 @@ namespace etl {
              * @param fileName The name of the file to clear.
              * @details Truncates the file, removing all existing content.
              */
-            void clear(const ocf::str &fileName) noexcept
+            void clear(const std::string &fileName) noexcept
             {
                 std::fstream file(fileName, std::ios::out | std::ios::trunc);
                 if (!file.is_open())

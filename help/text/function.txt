@@ -7,14 +7,14 @@ functionalities are required.
 
 ### OBJECTS & DATA STRUCTURES
 
-#### ocf::str (Object)
+#### std::string (Object)
 - **Description:** Represents a sequence of characters, similar to a 
 string.
 - **Members:**
   - `std::vector<char>` content: Stores the actual character data in the 
 object.
 
-#### ocf::vec<T> (Object)
+####  std::vector<T> (Object)
 - **Description:** A templated vector that can hold elements of any type 
 T.
 - **Members:**
@@ -41,14 +41,14 @@ size_t to_hash(const std::string& s) {
 #### reverse (Function)
 - **Purpose:** Reverses a vector containing elements of type T.
 - **Parameters:**
-  - `const ocf::vec<T>& input`: Input vector.
+  - `const  std::vector<T>& input`: Input vector.
 
 **Returns:** A new vector with the elements in reverse order, maintaining 
 the same size and content as the input vector. 
 
 ```cpp
 template <typename T>
-ocf::vec<T> reverse(const ocf::vec<T>& input) noexcept {
+ std::vector<T> reverse(const  std::vector<T>& input) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -56,13 +56,13 @@ ocf::vec<T> reverse(const ocf::vec<T>& input) noexcept {
 #### reverse_2d (Function)
 - **Purpose:** Reverses a 2D vector, i.e., a vector of vectors.
 - **Parameters:**
-  - `const ocf::vec<ocf::vec<T>>& input`: Input 2D vector.
+  - `const  std::vector< std::vector<T>>& input`: Input 2D vector.
 
 **Returns:** A new 2D vector with the elements in reverse order. 
 
 ```cpp
 template <typename T>
-ocf::vec<ocf::vec<T>>& reverse_2d(const ocf::vec<ocf::vec<T>>& input) 
+ std::vector< std::vector<T>>& reverse_2d(const  std::vector< std::vector<T>>& input) 
 noexcept {
     // Implementation details omitted for brevity
 }
@@ -79,7 +79,7 @@ with (terms + 1) elements.
 
 ```cpp
 template <typename T>
-ocf::vec<size_t> FibonacciSequence(uint8_t terms) noexcept {
+ std::vector<size_t> FibonacciSequence(uint8_t terms) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -87,14 +87,14 @@ ocf::vec<size_t> FibonacciSequence(uint8_t terms) noexcept {
 #### end (Function)
 - **Purpose:** Returns the index of the last element in a vector.
 - **Parameters:**
-  - `const ocf::vec<T>& input`: Input vector.
+  - `const  std::vector<T>& input`: Input vector.
 
 **Returns:** Index of the last element (size - 1) or 0 if the vector is 
 empty.
 
 ```cpp
 template <typename T>
-size_t end(const ocf::vec<T>& input) noexcept {
+size_t end(const  std::vector<T>& input) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -102,15 +102,15 @@ size_t end(const ocf::vec<T>& input) noexcept {
 #### isEqual (Function)
 - **Purpose:** Compares two vectors to check if they are identical.
 - **Parameters:**
-  - `const ocf::vec<T>& in1`: First vector.
-  - `const ocf::vec<T>& in2`: Second vector.
+  - `const  std::vector<T>& in1`: First vector.
+  - `const  std::vector<T>& in2`: Second vector.
 
 **Returns:** True if both vectors have the same size and elements; false 
 otherwise.
 
 ```cpp
 template <typename T>
-bool isEqual(const ocf::vec<T>& in1, const ocf::vec<T>& in2) noexcept {
+bool isEqual(const  std::vector<T>& in1, const  std::vector<T>& in2) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -119,7 +119,7 @@ bool isEqual(const ocf::vec<T>& in1, const ocf::vec<T>& in2) noexcept {
 - **Purpose:** Creates a new vector containing only the elements from 
 start to end indices of the input vector.
 - **Parameters:**
-  - `const ocf::vec<T>& input`: Input vector.
+  - `const  std::vector<T>& input`: Input vector.
   - `size_t start`: Start index.
   - `size_t end`: End index.
 
@@ -127,7 +127,7 @@ start to end indices of the input vector.
 
 ```cpp
 template <typename T>
-ocf::vec<T> sub(const ocf::vec<T>& input, size_t start, size_t end) 
+ std::vector<T> sub(const  std::vector<T>& input, size_t start, size_t end) 
 noexcept {
     // Implementation details omitted for brevity
 }
@@ -137,7 +137,7 @@ noexcept {
 - **Purpose:** Extracts a submatrix from a 2D vector based on specified 
 index ranges.
 - **Parameters:**
-  - `const ocf::vec<ocf::vec<T>>& input`: Input 2D vector.
+  - `const  std::vector< std::vector<T>>& input`: Input 2D vector.
   - const std::unordered_map<size_t, size_t>& indexs: Map specifying 
 and end indices for each dimension.
 
@@ -146,7 +146,7 @@ ranges.
 
 ```cpp
 template <typename T>
-ocf::vec<ocf::vec<T>> sub_2d(const ocf::vec<ocf::vec<T>>& input, const 
+ std::vector< std::vector<T>> sub_2d(const  std::vector< std::vector<T>>& input, const 
 std::unordered_map<size_t, size_t>& indexs) noexcept {
     // Implementation details omitted for brevity
 }
@@ -155,14 +155,14 @@ std::unordered_map<size_t, size_t>& indexs) noexcept {
 #### erase_row (Function)
 - **Purpose:** Removes a row from the 2D vector.
 - **Parameters:**
-  - `const ocf::vec<ocf::vec<T>>& input`: Input 2D vector.
+  - `const  std::vector< std::vector<T>>& input`: Input 2D vector.
   - `size_t index`: Index of the row to remove.
 
 **Returns:** A new 2D vector with the specified row removed.
 
 ```cpp
 template <typename T>
-ocf::vec<ocf::vec<T>> erase_row(const ocf::vec<ocf::vec<T>>& input, 
+ std::vector< std::vector<T>> erase_row(const  std::vector< std::vector<T>>& input, 
 index) noexcept {
     // Implementation details omitted for brevity
 }
@@ -171,7 +171,7 @@ index) noexcept {
 #### erase_column (Function)
 - **Purpose:** Removes a specified column from the 2D vector.
 - **Parameters:**
-  - `const ocf::vec<ocf::vec<T>>& input`: Input 2D vector.
+  - `const  std::vector< std::vector<T>>& input`: Input 2D vector.
   - `size_t index`: Index of the column to remove.
 
 **Returns:** A new 2D vector with the specified column removed from each 
@@ -179,7 +179,7 @@ row.
 
 ```cpp
 template <typename T>
-ocf::vec<ocf::vec<T>> erase_column(const ocf::vec<ocf::vec<T>>& input, 
+ std::vector< std::vector<T>> erase_column(const  std::vector< std::vector<T>>& input, 
 size_t index) noexcept {
     // Implementation details omitted for brevity
 }
@@ -188,14 +188,14 @@ size_t index) noexcept {
 #### reverse_3d (Function)
 - **Purpose:** Reverses a 3D vector.
 - **Parameters:**
-  - `const ocf::vec<ocf::vec<ocf::vec<T>>>& input`: Input 3D vector.
+  - `const  std::vector< std::vector< std::vector<T>>>& input`: Input 3D vector.
 
 **Returns:** A new 3D vector with the elements in reverse order. 
 
 ```cpp
 template <typename T>
-ocf::vec<ocf::vec<ocf::vec<T>>>& reverse_3d(const 
-ocf::vec<ocf::vec<ocf::vec<T>>>& input) noexcept {
+ std::vector< std::vector< std::vector<T>>>& reverse_3d(const 
+ std::vector< std::vector< std::vector<T>>>& input) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -203,13 +203,13 @@ ocf::vec<ocf::vec<ocf::vec<T>>>& input) noexcept {
 #### vector_cast (Function)
 - **Purpose:** Casts a vector of one type to another type.
 - **Parameters:**
-  - `const ocf::vec<T2>& input`: Input vector of type T2.
+  - `const  std::vector<T2>& input`: Input vector of type T2.
 
 **Returns:** A new vector of type T1 containing the elements cast from T2.
 
 ```cpp
 template <typename T1, typename T2>
-ocf::vec<T1> vector_cast(const ocf::vec<T2>& input) noexcept {
+ std::vector<T1> vector_cast(const  std::vector<T2>& input) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -217,14 +217,14 @@ ocf::vec<T1> vector_cast(const ocf::vec<T2>& input) noexcept {
 #### remove (Function)
 - **Purpose:** Removes a character or specified substring from the string.
 - **Parameters:**
-  - `const ocf::str& input`: Input string.
+  - `const std::string& input`: Input string.
   - char rmch: Character to be removed.
   
 **Returns:** A new string with all instances of the specified character 
 removed.
 
 ```cpp
-ocf::str remove(const ocf::str& input, char rmch) noexcept {
+std::string remove(const std::string& input, char rmch) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -232,13 +232,13 @@ ocf::str remove(const ocf::str& input, char rmch) noexcept {
 #### standard_word (Function)
 - **Purpose:** Converts a given string to Title Case.
 - **Parameters:**
-  - `const ocf::str& s`: Input string.
+  - `const std::string& s`: Input string.
 
-**Returns:** A new ocf::str object with the input string formatted in 
+**Returns:** A new std::string object with the input string formatted in 
 Title Case. 
 
 ```cpp
-ocf::str standard_word(const ocf::str& s) noexcept {
+std::string standard_word(const std::string& s) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -246,14 +246,14 @@ ocf::str standard_word(const ocf::str& s) noexcept {
 #### where (Function)
 - **Purpose:** Finds all indices of a specific character within a string.
 - **Parameters:**
-  - `const ocf::str& input`: Input string.
+  - `const std::string& input`: Input string.
   - char c: Character to search for.
 
 **Returns:** A vector containing the indices where the specified 
 is found, or an empty vector if the character is not found. 
 
 ```cpp
-ocf::vec<size_t> where(const ocf::str& input, const char c) noexcept {
+ std::vector<size_t> where(const std::string& input, const char c) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -273,13 +273,13 @@ inline void ascii_table() noexcept {
 - **Purpose:** Calculates the sum of ASCII/Character Code values within a 
 string.
 - **Parameters:**
-  - `const ocf::str& s`: Input string.
+  - `const std::string& s`: Input string.
 
 **Returns:** The total sum of ASCII/Character Code values in the input 
 string. 
 
 ```cpp
-size_t sum_chars(const ocf::str& s, size_t start = 0) noexcept {
+size_t sum_chars(const std::string& s, size_t start = 0) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -288,13 +288,13 @@ size_t sum_chars(const ocf::str& s, size_t start = 0) noexcept {
 - **Purpose:** Calculates the product of ASCII/Character Code values 
 within a string.
 - **Parameters:**
-  - `const ocf::str& s`: Input string.
+  - `const std::string& s`: Input string.
 
 **Returns:** The total product of ASCII/Character Code values in the 
 string. 
 
 ```cpp
-size_t mult_chars(const ocf::str& s, size_t start = 1) noexcept {
+size_t mult_chars(const std::string& s, size_t start = 1) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -319,13 +319,13 @@ char shift_char(char c, int8_t shift) noexcept {
 - **Purpose:** Shifts each character within a string by a specified 
 amount.
 - **Parameters:**
-  - `const ocf::str& input`: Input string.
+  - `const std::string& input`: Input string.
 
 **Returns:** A new string with all characters shifted by the specified 
 amount. 
 
 ```cpp
-ocf::str& shift_string(const ocf::str& input, int shift) noexcept {
+std::string& shift_string(const std::string& input, int shift) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -334,13 +334,13 @@ ocf::str& shift_string(const ocf::str& input, int shift) noexcept {
 - **Purpose:** Unshifts each character within a string by a specified 
 amount.
 - **Parameters:**
-  - `const ocf::str& input`: Input string.
+  - `const std::string& input`: Input string.
 
 **Returns:** A new string with all characters unshifted by the specified 
 amount. 
 
 ```cpp
-ocf::str& unshift_string(const ocf::str& input, int8_t shift) noexcept {
+std::string& unshift_string(const std::string& input, int8_t shift) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -348,13 +348,13 @@ ocf::str& unshift_string(const ocf::str& input, int8_t shift) noexcept {
 #### to_lower (Function)
 - **Purpose:** Converts each character within a string to lowercase.
 - **Parameters:**
-  - `const ocf::str& s`: Input string.
+  - `const std::string& s`: Input string.
 
-**Returns:** A new ocf::str object with all characters in the input 
+**Returns:** A new std::string object with all characters in the input 
 converted to lowercase. 
 
 ```cpp
-ocf::str& to_lower(const ocf::str& s) noexcept {
+std::string& to_lower(const std::string& s) noexcept {
     // Implementation details omitted for brevity
 }
 ```
@@ -363,13 +363,13 @@ ocf::str& to_lower(const ocf::str& s) noexcept {
 - **Purpose:** Checks if a string represents a valid integer within a 
 specific numbering system.
 - **Parameters:**
-  - `const ocf::str& input`: Input string.
+  - `const std::string& input`: Input string.
 
 **Returns:** True if the input string is a valid integer; false 
 
 
 ```cpp
-bool is_valid_int(const ocf::str& input, char numSystem = 'd') {
+bool is_valid_int(const std::string& input, char numSystem = 'd') {
     // Implementation details omitted for brevity
 }
 ```
@@ -378,12 +378,12 @@ bool is_valid_int(const ocf::str& input, char numSystem = 'd') {
 - **Purpose:** Checks if a string represents a valid floating-point 
 within a specific numbering system.
 - **Parameters:**
-  - `const ocf::str& input`: Input string.
+  - `const std::string& input`: Input string.
 
 **Returns:** True if the input string is a valid float; false otherwise. 
 
 ```cpp
-bool is_valid_float(const ocf::str& input, char numSystem = 'd') noexcept 
+bool is_valid_float(const std::string& input, char numSystem = 'd') noexcept 
 {
     // Implementation details omitted for brevity
 }

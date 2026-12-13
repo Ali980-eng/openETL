@@ -1,5 +1,6 @@
 CXX ?= g++
-CPPFLAGS += -Iinclude -I.
+CFORMAT_INCLUDE ?= ../openCF/include
+CPPFLAGS += -Iinclude -I. -I$(CFORMAT_INCLUDE)
 CXXFLAGS ?= -std=c++20 -Wall -Wextra -pedantic
 LDFLAGS ?=
 LDLIBS ?=

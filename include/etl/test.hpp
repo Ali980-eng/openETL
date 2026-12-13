@@ -852,11 +852,11 @@ namespace etl {
              *
              * On any exception, result_ts is set to false and an error message is output to std::cerr
              */
-            void operator<<(ocf::func<bool()> fx) noexcept
+            void operator<<(std::function<bool()> fx) noexcept
             {
                 total_tests++;
                 bool test_result = false;
-                if (std::is_nothrow_invocable_r_v<bool, ocf::func<bool()>, bool>)
+                if (std::is_nothrow_invocable_r_v<bool, std::function<bool()>, bool>)
                 {
                     test_result = fx();
                     result_ts &= test_result;
@@ -916,11 +916,11 @@ namespace etl {
                 container.push_back(TEST{fx()});
             }
 
-            void operator<<(ocf::func<TEST()> fx) noexcept
+            void operator<<(std::function<TEST()> fx) noexcept
             {
                 total_tests++;
                 bool test_result = false;
-                if (std::is_nothrow_invocable_r_v<bool, ocf::func<bool()>, bool>)
+                if (std::is_nothrow_invocable_r_v<bool, std::function<bool()>, bool>)
                 {
                     test_result = fx().get();
                     result_ts &= test_result;

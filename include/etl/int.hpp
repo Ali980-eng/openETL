@@ -18,13 +18,13 @@
 #include "int/uint128_t.hpp"
 #include "int/int256_t.hpp"
 #include "int/uint256_t.hpp"
-#include "cformat/types.h"
+ 
 
 namespace etl
 {
-    ocf::vec<uint8_t> split_number(size_t number)
+     std::vector<uint8_t> split_number(size_t number)
     {
-        ocf::vec<uint8_t> result;
+         std::vector<uint8_t> result;
         while (number > 0)
         {
             result.push_back(number % 10);

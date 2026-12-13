@@ -2,7 +2,7 @@
 #include <cmath>
 #include <iostream>
 #include "etl/function.hpp"
-#include "cformat/structure.h"
+ 
 
 #pragma once
 #ifndef ETL___MULTIDIMENSIONAL___VECTOR_2D_HPP
@@ -25,7 +25,7 @@ namespace etl
     {
     private:
         int n = -1, m = -1;
-        ocf::vec<ocf::vec<T>> vec_2D;
+         std::vector< std::vector<T>> vec_2D;
 
     protected:
         /**
@@ -39,7 +39,7 @@ namespace etl
          * @param input Optional external 2D vector to evaluate (uses internal vector if empty)
          * @return `true` if the matrix has exactly 2 rows and each row contains exactly 2 columns, `false` otherwise
          */
-        bool square2X2(const ocf::vec<ocf::vec<T>> &input = {})
+        bool square2X2(const  std::vector< std::vector<T>> &input = {})
         {
             const auto &target = input.empty() ? vec_2D : input;
             if (target.size() != 2)
@@ -60,7 +60,7 @@ namespace etl
          * @return `true` if the matrix has exactly 3 rows and each row contains
          * exactly 3 columns, `false` otherwise
          */
-        bool square3X3(const ocf::vec<ocf::vec<T>> &input = {})
+        bool square3X3(const  std::vector< std::vector<T>> &input = {})
         {
             const auto &target = input.empty() ? vec_2D : input;
             if (target.size() != 3)
@@ -82,7 +82,7 @@ namespace etl
          * @return `true` if the matrix is square (all rows have same length as total
          * rows), `false` otherwise
          */
-        bool squareNXN(const ocf::vec<ocf::vec<T>> &input = {})
+        bool squareNXN(const  std::vector< std::vector<T>> &input = {})
         {
             const auto &target = input.empty() ? vec_2D : input;
             for (const auto &row : target)
@@ -131,7 +131,7 @@ namespace etl
          * @return `true` if the matrix is square (2×2, 3×3, or general N×N), `false`
          * otherwise
          */
-        bool is_square_matrix(const ocf::vec<ocf::vec<T>> &mat = {})
+        bool is_square_matrix(const  std::vector< std::vector<T>> &mat = {})
         {
             if (mat.empty())
                 return square2X2() || square3X3() || squareNXN();
@@ -153,7 +153,7 @@ namespace etl
          *           - All non-diagonal elements are zero
          *         `false` otherwise
          */
-        bool is_diagonal_matrix(const ocf::vec<ocf::vec<T>> &mat = {})
+        bool is_diagonal_matrix(const  std::vector< std::vector<T>> &mat = {})
         {
             const auto &target = mat.empty() ? vec_2D : mat;
             if (!is_square_matrix(target))
@@ -189,7 +189,7 @@ namespace etl
          *           - All non-diagonal elements equal 0
          *         `false` otherwise
          */
-        bool is_identity_matrix(const ocf::vec<ocf::vec<T>> &mat = {})
+        bool is_identity_matrix(const  std::vector< std::vector<T>> &mat = {})
         {
             const auto &target = mat.empty() ? vec_2D : mat;
             if (!is_square_matrix(target))
@@ -225,7 +225,7 @@ namespace etl
          *           - All elements below the main diagonal are zero
          *         `false` otherwise
          */
-        bool is_upper_triangular(const ocf::vec<ocf::vec<T>> &mat = {})
+        bool is_upper_triangular(const  std::vector< std::vector<T>> &mat = {})
         {
             const auto &target = mat.empty() ? vec_2D : mat;
             if (!is_square_matrix(target))
@@ -256,7 +256,7 @@ namespace etl
          *           - All elements above the main diagonal are zero
          *         `false` otherwise
          */
-        bool is_lower_triangular(const ocf::vec<ocf::vec<T>> &mat = {})
+        bool is_lower_triangular(const  std::vector< std::vector<T>> &mat = {})
         {
             const auto &target = mat.empty() ? vec_2D : mat;
             if (!is_square_matrix(target))
@@ -287,7 +287,7 @@ namespace etl
          * empty)
          * @return String name of the matrix type or "Unknown Form" if no match found
          */
-        str matrix_type(const ocf::vec<ocf::vec<T>> &mat = {})
+        str matrix_type(const  std::vector< std::vector<T>> &mat = {})
         {
             const auto &target = mat.empty() ? vec_2D : mat;
             if (is_identity_matrix(target))
@@ -310,7 +310,7 @@ namespace etl
          *           - The matrix is empty, OR
          *           - The matrix is not 2×2
          */
-        long double determinant2X2(const ocf::vec<ocf::vec<T>> &input = {})
+        long double determinant2X2(const  std::vector< std::vector<T>> &input = {})
         {
             const auto &target = input.empty() ? vec_2D : input;
             if (target.empty())
@@ -329,7 +329,7 @@ namespace etl
          *           - The matrix is empty, OR
          *           - The matrix is not 3×3
          */
-        long double determinant3X3(const ocf::vec<ocf::vec<T>> &input = {})
+        long double determinant3X3(const  std::vector< std::vector<T>> &input = {})
         {
             const auto &target = input.empty() ? vec_2D : input;
             if (target.empty())
@@ -353,7 +353,7 @@ namespace etl
          *          - The matrix is empty
          *          - The matrix is not square
          */
-        long double determinantNXN(const ocf::vec<ocf::vec<T>> &input = {})
+        long double determinantNXN(const  std::vector< std::vector<T>> &input = {})
         {
             const auto &target_ref = input.empty() ? vec_2D : input;
             if (target_ref.empty())
@@ -411,7 +411,7 @@ namespace etl
          * @note Results are stored in member variable `flatten_vec`
          * @warning Will skip operation if input matrix is empty
          */
-        vec<T> flatten(const ocf::vec<ocf::vec<T>> &input = {}) const
+        vec<T> flatten(const  std::vector< std::vector<T>> &input = {}) const
         {
             const auto &target = input.empty() ? vec_2D : input;
             vec<T> flatten_vec;
@@ -433,10 +433,10 @@ namespace etl
          * @note Results are stored in member variable `transpose_2D`
          * @warning Will skip operation if input matrix is empty
          */
-        ocf::vec<ocf::vec<T>> transpose(const ocf::vec<ocf::vec<T>> &input = {}) const
+         std::vector< std::vector<T>> transpose(const  std::vector< std::vector<T>> &input = {}) const
         {
             const auto &target = input.empty() ? vec_2D : input;
-            ocf::vec<ocf::vec<T>> transpose_2D;
+             std::vector< std::vector<T>> transpose_2D;
             if (target.empty() || target[0].empty())
                 throw std::invalid_argument("The 2D vector is empty");
             for (size_t i = 0; i < target[0].size(); i++)
@@ -460,7 +460,7 @@ namespace etl
          * @throws std::invalid_argument if the input and internal vector are empty,
          *         if the matrix is not 2x2 square, or if the determinant is zero (non-invertible).
          */
-        ocf::vec<ocf::vec<T>> inverse2X2(const ocf::vec<ocf::vec<T>> &v = {})
+         std::vector< std::vector<T>> inverse2X2(const  std::vector< std::vector<T>> &v = {})
         {
             if (v.empty() && vec_2D.empty())
                 throw std::invalid_argument("Empty Error: all input vector is empty");
@@ -470,7 +470,7 @@ namespace etl
                 throw std::invalid_argument("the target vector is not a square matrix with size 2");
             if (d == 0)
                 throw std::invalid_argument("the matrix is not invertible matrix");
-            ocf::vec<ocf::vec<T>> result_v = {
+             std::vector< std::vector<T>> result_v = {
                 {target[1][1], -target[0][1]},
                 {-target[1][0], target[0][0]}};
             for (vec<T> &v : result_v)
@@ -495,7 +495,7 @@ namespace etl
          * @throws std::invalid_argument if the input and internal vector are empty,
          *         if the matrix is not 3x3 square, or if the determinant is zero (non-invertible).
          */
-        ocf::vec<ocf::vec<T>> inverse3X3(const ocf::vec<ocf::vec<T>> &v = {})
+         std::vector< std::vector<T>> inverse3X3(const  std::vector< std::vector<T>> &v = {})
         {
             if (v.empty() && vec_2D.empty())
                 throw std::invalid_argument("Empty Error: all input vector is empty");
@@ -506,7 +506,7 @@ namespace etl
             if (d == 0)
                 throw std::invalid_argument("the matrix is not invertible matrix");
 
-            ocf::vec<ocf::vec<T>> cof(3, vec<T>(3));
+             std::vector< std::vector<T>> cof(3, vec<T>(3));
             for (int i = 0; i < 3; i++)
             {
                 for (int j = 0; j < 3; j++)
@@ -642,7 +642,7 @@ namespace etl
          *
          * @param vec2d 2D vector to copy into the matrix
          */
-        vector_2d(const ocf::vec<ocf::vec<T>> &vec2d) { vec_2D = vec2d; }
+        vector_2d(const  std::vector< std::vector<T>> &vec2d) { vec_2D = vec2d; }
 
         /**
          * Copy constructor from another vector_2d object
@@ -673,13 +673,13 @@ namespace etl
          *         - n != -1 and the outer size of vec3d does not match n.
          *         - m != -1 and any inner 1D vector does not have size equal to m.
          */
-        vector_2d(const vec<ocf::vec<ocf::vec<T>>> &vec3d, int i = 0)
+        vector_2d(const vec< std::vector< std::vector<T>>> &vec3d, int i = 0)
         {
             if (n != -1 && m != -1)
             {
                 if (n != vec3d.size())
                     throw std::length_error("unmatched size");
-                for (const ocf::vec<ocf::vec<T>> &vec2d : vec3d)
+                for (const  std::vector< std::vector<T>> &vec2d : vec3d)
                 {
                     for (const vec<T> &vec : vec2d)
                     {
@@ -706,7 +706,7 @@ namespace etl
          * empty)
          * @return String name of the matrix classification
          */
-        str general_matrix_type(const ocf::vec<ocf::vec<T>> &mat = {})
+        str general_matrix_type(const  std::vector< std::vector<T>> &mat = {})
         {
             const auto &target = mat.empty() ? vec_2D : mat;
             if (target.empty())
@@ -735,7 +735,7 @@ namespace etl
          * @param vec2d The new 2D vector to store as the main matrix
          * @note Overwrites any existing content in vec_2D
          */
-        void set(const ocf::vec<ocf::vec<T>> &vec2d) noexcept { vec_2D = vec2d; }
+        void set(const  std::vector< std::vector<T>> &vec2d) noexcept { vec_2D = vec2d; }
 
         /**
          * Sets the fixed dimensions for the matrix
@@ -782,14 +782,14 @@ namespace etl
          * @return Const reference to vec_2D, or empty vector if matrix is empty
          * @warning Returned reference becomes invalid if matrix is modified
          */
-        const ocf::vec<ocf::vec<T>> &get() const noexcept { return vec_2D; }
+        const  std::vector< std::vector<T>> &get() const noexcept { return vec_2D; }
 
         /**
          * Returns a deep copy of the internal 2D vector
          *
          * @return Copy of vec_2D, or empty vector if matrix is empty
          */
-        ocf::vec<ocf::vec<T>> get_copy_2dvec() const noexcept { return vec_2D; }
+         std::vector< std::vector<T>> get_copy_2dvec() const noexcept { return vec_2D; }
 
         /**
          * Returns a const reference to a specific row vector
@@ -842,7 +842,7 @@ namespace etl
          * @return Const reference to transpose_2D
          * @note Reference is invalid if matrix is modified
          */
-        ocf::vec<ocf::vec<T>> get_transpose(const ocf::vec<ocf::vec<T>> &v2d = {}) const { return transpose(); }
+         std::vector< std::vector<T>> get_transpose(const  std::vector< std::vector<T>> &v2d = {}) const { return transpose(); }
 
         /**
          * Returns a const reference to a row in the transposed matrix
@@ -851,7 +851,7 @@ namespace etl
          * @return Const reference to the requested row
          * @throws out_of_range if index is invalid
          */
-        const vec<T> &get_transpose(size_t index, const ocf::vec<ocf::vec<T>> &v2d = {}) const
+        const vec<T> &get_transpose(size_t index, const  std::vector< std::vector<T>> &v2d = {}) const
         {
             if (index >= transpose(v2d).size())
                 throw std::out_of_range("Index is out of range.");
@@ -866,7 +866,7 @@ namespace etl
          * @return Copy of the requested row
          * @throws out_of_range if index is invalid
          */
-        vec<T> get_copy_transpose(size_t index, const ocf::vec<ocf::vec<T>> &v2d = {}) const
+        vec<T> get_copy_transpose(size_t index, const  std::vector< std::vector<T>> &v2d = {}) const
         {
             if (index >= transpose().size())
                 throw std::out_of_range("Index is out of range.");
@@ -881,7 +881,7 @@ namespace etl
          * @return The element at [ind1][ind2] in transpose_2D
          * @throws out_of_range if either index is invalid
          */
-        T get_transpose(size_t ind1, size_t ind2, const ocf::vec<ocf::vec<T>> &v2d = {})
+        T get_transpose(size_t ind1, size_t ind2, const  std::vector< std::vector<T>> &v2d = {})
         {
             if (ind1 >= transpose().size())
                 throw std::out_of_range("Row index is out of range.");
@@ -896,7 +896,7 @@ namespace etl
          * @return Const reference to flatten_vec
          * @note Reference is invalid if matrix is modified
          */
-        vec<T> get_flatten(const ocf::vec<ocf::vec<T>> &v2d = {}) const { return flatten(v2d); }
+        vec<T> get_flatten(const  std::vector< std::vector<T>> &v2d = {}) const { return flatten(v2d); }
 
         /**
          * Accesses an element in the flattened vector
@@ -905,7 +905,7 @@ namespace etl
          * @return The element at specified position
          * @throws out_of_range if index is invalid
          */
-        T get_flatten(size_t index, const ocf::vec<ocf::vec<T>> &v2d = {}) const
+        T get_flatten(size_t index, const  std::vector< std::vector<T>> &v2d = {}) const
         {
             if (index >= flatten().size())
                 throw std::out_of_range("Index is out of range.");
@@ -1131,7 +1131,7 @@ namespace etl
          * @see determinant2X2()
          * @see determinant3X3()
          */
-        long double determinant(const ocf::vec<ocf::vec<T>> &input = {})
+        long double determinant(const  std::vector< std::vector<T>> &input = {})
         {
             const auto &target = input.empty() ? vec_2D : input;
             if (target.empty())
@@ -1161,7 +1161,7 @@ namespace etl
          * @throws std::invalid_argument if both vec and vec_2D are empty.
          * @throws std::runtime_error if the matrix is not 2x2 or 3x3 (unsupported size).
          */
-        ocf::vec<ocf::vec<T>> inverse(const ocf::vec<ocf::vec<T>> &input = {})
+         std::vector< std::vector<T>> inverse(const  std::vector< std::vector<T>> &input = {})
         {
             if (input.empty() && vec_2D.empty())
                 throw std::invalid_argument("Empty Error");
@@ -1294,7 +1294,7 @@ namespace etl
          * @param vec2d 2D vector to assign to the internal storage
          * @post Replaces current vec_2D with the input vector
          */
-        void operator=(const ocf::vec<ocf::vec<T>> &vec2d) noexcept { vec_2D = vec2d; }
+        void operator=(const  std::vector< std::vector<T>> &vec2d) noexcept { vec_2D = vec2d; }
 
         /**
          * Assignment operator for vector_2d object
@@ -1336,7 +1336,7 @@ namespace etl
          *           - All elements are equal
          *         false otherwise
          */
-        bool operator==(const ocf::vec<ocf::vec<T>> &vec2d) const noexcept
+        bool operator==(const  std::vector< std::vector<T>> &vec2d) const noexcept
         {
             if (vec2d.size() != vec_2D.size())
                 return false;
@@ -1385,7 +1385,7 @@ namespace etl
          * @post Performs element-wise addition
          * @note Matrices must have identical dimensions
          */
-        void operator+=(const ocf::vec<ocf::vec<T>> &vec2d)
+        void operator+=(const  std::vector< std::vector<T>> &vec2d)
         {
             if (vec2d.size() != vec_2D.size())
                 throw std::invalid_argument("Incompatible matrix dimensions");
@@ -1446,7 +1446,7 @@ namespace etl
          * @post Performs element-wise subtraction
          * @note Matrices must have identical dimensions
          */
-        void operator-=(const ocf::vec<ocf::vec<T>> &vec2d)
+        void operator-=(const  std::vector< std::vector<T>> &vec2d)
         {
             if (!is_numeric_type<T>::value)
                 throw std::invalid_argument("Element type is not numeric");
@@ -1516,7 +1516,7 @@ namespace etl
          * @post Raises elements to corresponding powers
          * @note Matrices must have identical dimensions
          */
-        void operator^=(const ocf::vec<ocf::vec<T>> &vec2d)
+        void operator^=(const  std::vector< std::vector<T>> &vec2d)
         {
             if (vec2d.size() != vec_2D.size())
                 throw std::invalid_argument("Incompatible matrix dimensions");

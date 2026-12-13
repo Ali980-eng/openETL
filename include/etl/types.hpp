@@ -14,8 +14,6 @@
  * file defines the actual logic for the functions declared in CXXType.hpp, including specializations for common types and the boolean_msg() function.
  */
 
-#include "cformat/types.h"
-
 #pragma once
 #ifndef ETL___TYPE_HPP
 #define ETL___TYPE_HPP
@@ -25,78 +23,75 @@ namespace etl {
     /// @tparam T The type to get the name of.
     /// @return The name of the type as a string.
     template <typename T>
-    inline ocf::str type() noexcept { return "unkown"; }
+    inline std::string type() noexcept { return "unkown"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<bool>() noexcept { return "bool"; }
+    inline std::string type<bool>() noexcept { return "bool"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<char>() noexcept { return "char"; }
+    inline std::string type<char>() noexcept { return "char"; }
 
     template <>
-    inline ocf::str type<unsigned char>() noexcept { return "unsigned char"; }
+    inline std::string type<unsigned char>() noexcept { return "unsigned char"; }
 
     template <>
-    inline ocf::str type<ocf::byte>() noexcept { return "byte"; }
-
-    template <>
-    inline ocf::str type<ocf::ubyte>() noexcept { return "ubyte"; }
+    inline std::string type<uint8_t>() noexcept { return "uint8_t"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<short>() noexcept { return "short"; }
+    inline std::string type<short>() noexcept { return "short"; }
 
     template <>
-    inline ocf::str type<unsigned short>() noexcept { return "unsigned short"; }
-
-    /// @brief Specializations for common types.
-    /// @return The name of the type as a string.
-    template <>
-    inline ocf::str type<int>() noexcept { return "int"; }
-
-    template <>
-    inline ocf::str type<unsigned int>() noexcept { return "unsigned int"; }
+    inline std::string type<unsigned short>() noexcept { return "unsigned short"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<long>() noexcept { return "long"; }
+    inline std::string type<int>() noexcept { return "int"; }
 
     template <>
-    inline ocf::str type<unsigned long>() noexcept { return "unsigned long"; }
-
-    /// @brief Specializations for common types.
-    /// @return The name of the type as a string.
-    template <>
-    inline ocf::str type<long long>() noexcept { return "long long"; }
-
-    template <>
-    inline ocf::str type<unsigned long long>() noexcept { return "unsigned long long"; }
+    inline std::string type<unsigned int>() noexcept { return "unsigned int"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<float>() noexcept { return "float"; }
+    inline std::string type<long>() noexcept { return "long"; }
+
+    template <>
+    inline std::string type<unsigned long>() noexcept { return "unsigned long"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<double>() noexcept { return "double"; }
+    inline std::string type<long long>() noexcept { return "long long"; }
+
+    template <>
+    inline std::string type<unsigned long long>() noexcept { return "unsigned long long"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<long double>() noexcept { return "long double"; }
+    inline std::string type<float>() noexcept { return "float"; }
 
     /// @brief Specializations for common types.
     /// @return The name of the type as a string.
     template <>
-    inline ocf::str type<ocf::str>() noexcept { return "str"; }
+    inline std::string type<double>() noexcept { return "double"; }
+
+    /// @brief Specializations for common types.
+    /// @return The name of the type as a string.
+    template <>
+    inline std::string type<long double>() noexcept { return "long double"; }
+
+    /// @brief Specializations for common types.
+    /// @return The name of the type as a string.
+    template <>
+    inline std::string type<std::string>() noexcept { return "str"; }
 
     /// @brief Type checking functions.
     /// @tparam T the type to check.
@@ -170,10 +165,10 @@ namespace etl {
     template <typename T>
     constexpr bool is_string() noexcept { return false; }
 
-    /// @brief Specialization for inline ocf::str type.
+    /// @brief Specialization for inline std::string type.
     /// @return true since T is str.
     template <>
-    inline constexpr bool is_string<ocf::str>() noexcept { return true; }
+    inline constexpr bool is_string<std::string>() noexcept { return true; }
 
     /// @brief Type checking functions.
     /// @tparam T type of to check.
@@ -235,12 +230,12 @@ namespace etl {
     inline constexpr bool is_unsigned<unsigned long long>() noexcept { return true; }
 
     template <>
-    inline constexpr bool is_unsigned<ocf::ubyte>() noexcept { return true; }
+    inline constexpr bool is_unsigned<uint8_t>() noexcept { return true; }
 
     /// @brief Converts a boolean value to its string representation.
     /// @param value The boolean value to convert.
     /// @return The string representation of the boolean value.
-    inline ocf::str boolean_msg(bool value) noexcept { return value ? "true" : "false"; }
+    inline std::string boolean_msg(bool value) noexcept { return value ? "true" : "false"; }
 }
 
 #endif // ETL___TYPE_HPP

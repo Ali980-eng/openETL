@@ -23,7 +23,7 @@ consistent interface for error handling with support for custom error
 messages and proper exception hierarchy.
 
 Members:
-  - message (type ocf::str): Stores the error message describing the 
+  - message (type std::string): Stores the error message describing the 
 exception.
   
 #### Object: internal_exception
@@ -94,11 +94,11 @@ input data or parameters do not meet the expected requirements,
 constraints, or format specifications.
 
 Members:
-  - input_value_ (type ocf::str): The problematic input value.
+  - input_value_ (type std::string): The problematic input value.
 
 ### FUNCTIONS
 
-#### Function: internal_exception(const ocf::str& message = "")
+#### Function: internal_exception(const std::string& message = "")
 ----------------------------------------------------
 
 Purpose: Constructs an instance of `internal_exception` with a custom 
@@ -106,7 +106,7 @@ error message. If no message is provided, it defaults to "Internal
 error".
 
 Parameters:
-  - message (type ocf::str): The optional error message for the exception.
+  - message (type std::string): The optional error message for the exception.
 
 Returns: None
 
@@ -150,7 +150,7 @@ Returns:
 
 Notes:
 
-#### Function: OutOfRange(const ocf::str& message = "Out of range", 
+#### Function: OutOfRange(const std::string& message = "Out of range", 
 index = 0, size_t valid_size = 0)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -159,7 +159,7 @@ message and out-of-range index. If no message or index is provided, it
 defaults to "Out of range".
 
 Parameters:
-  - message (type ocf::str): The optional error message for the exception.
+  - message (type std::string): The optional error message for the exception.
   - index (type size_t): The problematic index value. Defaults to 0.
   - valid_size (type size_t): The maximum valid size. Defaults to 0.
 

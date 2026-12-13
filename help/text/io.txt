@@ -67,44 +67,44 @@ error.
 - **Purpose:** Prints a prompt message and takes user input of the same 
 type.
 - **Parameters:** 
-  - `ocf::str output`: The prompt message to display.
+  - `std::string output`: The prompt message to display.
 
 - **Returns:** `T var`: The user input as specified type T.
 
-#### Function: input(const ocf::str &output, size_t size)
+#### Function: input(const std::string &output, size_t size)
 ---------------------------------------------------
 
 - **Purpose:** Prints a prompt message and takes user input for a vector 
 of the same type.
 - **Parameters:** 
-  - `ocf::str output`: The prompt message to display.
+  - `std::string output`: The prompt message to display.
   - `size_t size`: Number of elements in the vector.
 
-- **Returns:** `ocf::vec<T> &input`: User input as specified type T.
+- **Returns:** ` std::vector<T> &input`: User input as specified type T.
 
-#### Function: input_2d(const ocf::str &output, size_t rows, size_t cols)
+#### Function: input_2d(const std::string &output, size_t rows, size_t cols)
 --------------------------------------------------------------------------
 
 - **Purpose:** Prompts the user for input to fill a 2D vector.
 - **Parameters:** 
-  - `ocf::str output`: The prompt message to display.
+  - `std::string output`: The prompt message to display.
   - `size_t rows`: Number of rows in the vector.
   - `size_t cols`: Number of columns in the vector.
 
-- **Returns:** `ocf::vec<ocf::vec<T>> &input`: User input as a 2D vector.
+- **Returns:** ` std::vector< std::vector<T>> &input`: User input as a 2D vector.
 
-#### Function: input_3d(const ocf::str &output, size_t x, size_t y, 
+#### Function: input_3d(const std::string &output, size_t x, size_t y, 
 z)
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 - **Purpose:** Prompts the user for input to fill a 3D vector.
 - **Parameters:** 
-  - `ocf::str output`: The prompt message to display.
+  - `std::string output`: The prompt message to display.
   - `size_t x`: Number of elements in the first dimension (rows).
   - `size_t y`: Number of elements in the second dimension (columns).
   - `size_t z`: Number of elements in the third dimension.
 
-- **Returns:** `ocf::vec<ocf::vec<ocf::vec<T>>> &input`: User input as a 
+- **Returns:** ` std::vector< std::vector< std::vector<T>>> &input`: User input as a 
 3D vector.
   
 #### Function: newLines()
@@ -189,18 +189,18 @@ content.
 - **Purpose:** Prints a vector of values without new lines to standard 
 output.
 - **Parameters:** 
-  - `const ocf::vec<T> &input`: The vector elements.
+  - `const  std::vector<T> &input`: The vector elements.
 
 - **Returns:** None
 - **Notes:** None
 
-#### Function: println_if(ocf::func<bool(T)> Fp, const T& data)
+#### Function: println_if(std::function<bool(T)> Fp, const T& data)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 - **Purpose:** Evaluates the provided value using a given function 
 or lambda and prints it to standard output if the condition is true.
 - **Parameters:** 
-  - `ocf::func<bool(T)> Fp`: The function that takes a value of type T 
+  - `std::function<bool(T)> Fp`: The function that takes a value of type T 
 returns a boolean indicating whether to print the value.
   - `const T &data`: The value to be evaluated and potentially printed.
 

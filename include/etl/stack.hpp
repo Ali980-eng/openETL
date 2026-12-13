@@ -1,5 +1,5 @@
 #include <algorithm>
-#include "cformat/structure.h"
+ 
 
 #pragma once
 #ifndef ETL___STACK_HPP

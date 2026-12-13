@@ -20,7 +20,7 @@ checking if any character in the given string is within its
 supported range.
 
 **Members**:
-- `hash_numbers (ocf::vec<size_t>)`: 
+- `hash_numbers ( std::vector<size_t>)`: 
 Stores count information for each digit ('0' to '9').
 
 ## Object: enum_ascii
@@ -33,7 +33,7 @@ It includes methods for incrementing counts of
 characters and checking if any character is within its range.
 
 **Members**:
-- `count (ocf::vec<size_t>)`: 
+- `count ( std::vector<size_t>)`: 
 Stores count information for each character in the alphabet, 
 with indices corresponding to ASCII values.
 
@@ -56,7 +56,7 @@ No value is returned, but it modifies internal
 storage based on whether the input character is valid and 
 within its range.
 
-## Function: operator<<(const ocf::str &s)
+## Function: operator<<(const std::string &s)
 ---------------------------------------
 
 **Purpose**: 
@@ -64,7 +64,7 @@ Increments counts for each character in a string.
 Only applies to digits ('0'-'9').
 
 **Parameters**:
-- `s (ocf::str)`: 
+- `s (std::string)`: 
 A string containing characters whose digit or 
 character occurrences will be incremented.
 

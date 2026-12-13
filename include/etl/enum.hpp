@@ -1,6 +1,6 @@
 #include "function.hpp"
 #include "io.hpp"
-#include "cformat/types.h"
+ 
 
 #pragma once
 #ifndef ETL___ENUM_HPP
@@ -18,7 +18,7 @@ namespace etl
     class enum_decimal
     {
     private:
-        ocf::vec<size_t> hash_numbers;
+         std::vector<size_t> hash_numbers;
 
     protected:
         /** @brief Initializes a zero count for each decimal digit. */
@@ -51,7 +51,7 @@ namespace etl
          * @brief Adds each digit in a string to its corresponding count.
          * @param s String whose characters will be counted.
          */
-        inline void operator<<(const ocf::str &s) noexcept
+        inline void operator<<(const std::string &s) noexcept
         {
             for (const char &c : s)
                 *this << c;
@@ -92,7 +92,7 @@ namespace etl
     class enum_ascii
     {
     private:
-        ocf::vec<size_t> count;
+         std::vector<size_t> count;
 
     protected:
         /** @brief Allocates and zero-initializes counters for the supported range. */
@@ -113,7 +113,7 @@ namespace etl
          * @brief Constructs a counter initialized from a string.
          * @param s String whose characters are counted.
          */
-        enum_ascii(const ocf::str& s) {
+        enum_ascii(const std::string& s) {
             allocate_ascii();
             for(char c : s) {
                 count[c]++;
@@ -134,7 +134,7 @@ namespace etl
          * @brief Adds each supported character in a string.
          * @param s String whose characters are counted.
          */
-        inline void operator<<(const ocf::str &s) noexcept
+        inline void operator<<(const std::string &s) noexcept
         {
             for (const char &c : s)
                 *this << c;
@@ -185,7 +185,7 @@ namespace etl
          * @brief Adds a count for every character in a string.
          * @param value Pair containing the string and count to add per character.
          */
-        inline void operator+=(const std::pair<ocf::str, size_t>& value) {
+        inline void operator+=(const std::pair<std::string, size_t>& value) {
             for(char c : value.first) count[c] += value.second;
         }
 
@@ -193,7 +193,7 @@ namespace etl
          * @brief Subtracts a count for every character in a string.
          * @param value Pair containing the string and count to subtract per character.
          */
-        inline void operator-=(const std::pair<ocf::str, size_t>& value) {
+        inline void operator-=(const std::pair<std::string, size_t>& value) {
             for(char c : value.first) count[c] -= value.second;
         }
 

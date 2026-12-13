@@ -20,7 +20,7 @@ vector. The `vstream` class is designed as a stream interface that allows
 easy manipulation and management of vectors.
 
 **Members:**
-- `vs`: A queue of vectors (`ocf::que<ocf::vec<T>>`) representing the 
+- `vs`: A queue of vectors (`ocf::que< std::vector<T>>`) representing the 
 internal container for managing elements.
   - **size()**: Returns the current number of elements in the vector (no 
 exceptions).
@@ -31,14 +31,14 @@ exceptions).
 -----------------
 
 **Description:** 
-A stream-like interface for managing strings (`ocf::str`) and supporting 
+A stream-like interface for managing strings (`std::string`) and supporting 
 split functionality. The `sstream` class allows users to insert values, 
 extract values, and manage internal splitting.
 
 **Members:**
 - `split`: A boolean flag indicating whether the string should be split.
 - `split_str`: A string used for splitting if `split` is true.
-- `ss`: An internal queue of strings (`ocf::que<ocf::str>`) representing 
+- `ss`: An internal queue of strings (`ocf::que<std::string>`) representing 
 the stream elements.
 
 #### Object: sstream
@@ -51,9 +51,9 @@ values, and manage internal splitting directly from the constructor or by
 setting specific flags.
 
 - **set_split(bool isSplit)**: Sets whether the string should be split.
-- **set_split_str(const ocf::str &ssplit)**: Sets a custom string used 
+- **set_split_str(const std::string &ssplit)**: Sets a custom string used 
 splitting if `split` is true.
-- **operator<<(const ocf::str &value)**: Inserts a value into the stream. 
+- **operator<<(const std::string &value)**: Inserts a value into the stream. 
 If split, it handles splitting and insertion of substrings.
 
 ### FUNCTIONS
@@ -62,7 +62,7 @@ If split, it handles splitting and insertion of substrings.
 -------------------------------
 
 **Purpose:** 
-A vector-like interface for managing vectors (`ocf::que<ocf::vec<T>>`). 
+A vector-like interface for managing vectors (`ocf::que< std::vector<T>>`). 
 This function supports insertion, extraction, and various utility 
 operations on the underlying vector.
 
@@ -82,7 +82,7 @@ reported through `std::cerr`.
 -----------------
 
 **Purpose:** 
-A stream-like interface for managing strings (`ocf::str`). This function 
+A stream-like interface for managing strings (`std::string`). This function 
 supports splitting and inserting/extracting strings.
 
 **Parameters:**

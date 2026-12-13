@@ -2,8 +2,8 @@
 #include <cmath>
 #include <iostream>
 #include "etl/function.hpp"
-#include "cformat/structure.h"
-#include "cformat/types.h"
+ 
+ 
 
 #pragma once
 #ifndef ETL___MULTIDIMENSIONAL___VECTOR_3D_HPP
@@ -22,7 +22,7 @@ namespace etl
     {
     private:
         size_t w = -1, n = -1, m = -1;
-        ocf::vec<ocf::vec<ocf::vec<T>>> vec_3D;
+        std::vector<std::vector<std::vector<T>>> vec_3D;
 
     protected:
         /**
@@ -35,10 +35,10 @@ namespace etl
          * @post Result stored in member 'flatten' (2D vector)
          * @warning Will skip operation if input is empty
          */
-        ocf::vec<ocf::vec<T>> flatten_2dvec(const ocf::vec<ocf::vec<ocf::vec<T>>> &input = {}) const
+        std::vector<std::vector<T>> flatten_2dvec(const  std::vector< std::vector< std::vector<T>>> &input = {}) const
         {
             const auto &target = input.empty() ? vec_3D : input;
-            ocf::vec<ocf::vec<T>> flatten;
+             std::vector< std::vector<T>> flatten;
             if (target.empty())
                 throw std::runtime_error("The 3D vector is empty");
             for (size_t i = 0; i < target.size(); i++)
@@ -60,10 +60,10 @@ namespace etl
          * @post Result stored in member 'transpose_3D'
          * @warning Requires non-empty input and consistent dimensions
          */
-        ocf::vec<ocf::vec<ocf::vec<T>>> transpose(const ocf::vec<ocf::vec<ocf::vec<T>>> &input = {})
+         std::vector< std::vector< std::vector<T>>> transpose(const  std::vector< std::vector< std::vector<T>>> &input = {})
         {
             const auto &target = input.empty() ? vec_3D : input;
-            ocf::vec<ocf::vec<ocf::vec<T>>> transpose_3D;
+             std::vector< std::vector< std::vector<T>>> transpose_3D;
             if (target.empty() || target[0].empty())
                 throw std::runtime_error("The 3D vector is empty");
             transpose_3D.resize(target[0].size());
@@ -85,7 +85,7 @@ namespace etl
          * @note Uses vector_2d::determinant() for each 2D matrix
          * @warning Only works for 2x2 and 3x3 matrices
          */
-        vec<long double> determinant_vec(const ocf::vec<ocf::vec<ocf::vec<T>>> &input = {}) const
+        vec<long double> determinant_vec(const  std::vector< std::vector< std::vector<T>>> &input = {}) const
         {
             const auto &target = input.empty() ? vec_3D : input;
             if (target.empty())
@@ -93,7 +93,7 @@ namespace etl
                     "EmptyMatrixError: Cannot calculate determinant of empty 3D vector");
             vec<long double> determinant;
             vector_2d<T> vt;
-            for (const ocf::vec<ocf::vec<T>> &loopvec : target)
+            for (const  std::vector< std::vector<T>> &loopvec : target)
                 determinant.push_back(vt.determinant(loopvec));
             return determinant;
         }
@@ -127,7 +127,7 @@ namespace etl
          * @return true if the vector matches the specified dimensions, false otherwise.
          * @throws std::invalid_argument if both v and vec_3D are empty.
          */
-        bool is_sizeNXMXW(int N, int M, int W, const ocf::vec<ocf::vec<ocf::vec<T>>> &v = {}) const
+        bool is_sizeNXMXW(int N, int M, int W, const  std::vector< std::vector< std::vector<T>>> &v = {}) const
         {
             if (v.empty() && vec_3D.empty())
                 throw std::invalid_argument("the input vector is all empty");
@@ -168,7 +168,7 @@ namespace etl
          * @param v Optional external 3D vector to check.
          * @return true if the vector is a cube of size N x N x N, false otherwise.
          */
-        bool is_cudeNXNXN(int N, const ocf::vec<ocf::vec<ocf::vec<T>>> &v = {})
+        bool is_cudeNXNXN(int N, const  std::vector< std::vector< std::vector<T>>> &v = {})
         {
             return is_sizeNXMXW(N, N, N, v);
         }
@@ -179,7 +179,7 @@ namespace etl
          * @param v Optional external 3D vector to check.
          * @return true if the vector is 3x3x3, false otherwise.
          */
-        bool is_cude3X3X3(const ocf::vec<ocf::vec<ocf::vec<T>>> &v = {})
+        bool is_cude3X3X3(const  std::vector< std::vector< std::vector<T>>> &v = {})
         {
             return is_cudeNXNXN(3, v);
         }
@@ -190,7 +190,7 @@ namespace etl
          * @param v Optional external 3D vector to check.
          * @return true if the vector is 2x2x2, false otherwise.
          */
-        bool is_cude2X2X2(const ocf::vec<ocf::vec<ocf::vec<T>>> &v = {})
+        bool is_cude2X2X2(const  std::vector< std::vector< std::vector<T>>> &v = {})
         {
             return is_cudeNXNXN(2, v);
         }
@@ -205,7 +205,7 @@ namespace etl
          * @return true if the vectors have the same size, false otherwise.
          * @throws std::invalid_argument if either v or vec_3D is empty.
          */
-        bool is_equal_size(const ocf::vec<ocf::vec<ocf::vec<T>>> &v)
+        bool is_equal_size(const  std::vector< std::vector< std::vector<T>>> &v)
         {
             if (v.empty() || vec_3D.empty())
                 throw std::invalid_argument("Empty Error: all input vector is empty");
@@ -277,7 +277,7 @@ namespace etl
          *     {{5,6}, {7,8}}
          *   };
          */
-        vector_3d(initList<ocf::vec<ocf::vec<T>>> init) : input_3D(init)
+        vector_3d(initList< std::vector< std::vector<T>>> init) : input_3D(init)
         {
             size_t wnum, nnum, mnum;
             wnum = static_cast<size_t>(vec_3D.size());
@@ -300,7 +300,7 @@ namespace etl
          *
          * @param input3d 3D vector to copy into the new object
          */
-        vector_3d(const ocf::vec<ocf::vec<ocf::vec<T>>> &input3d)
+        vector_3d(const  std::vector< std::vector< std::vector<T>>> &input3d)
         {
             vec_3D = input3d;
         }
@@ -327,7 +327,7 @@ namespace etl
          * @param input3d The new 3D vector to store as the main data
          * @note Overwrites any existing 3D vector content
          */
-        void set(const ocf::vec<ocf::vec<ocf::vec<T>>> &input3d) noexcept
+        void set(const  std::vector< std::vector< std::vector<T>>> &input3d) noexcept
         {
             vec_3D = input3d;
         }
@@ -377,14 +377,14 @@ namespace etl
          * @return Const reference to vec_3D
          * @warning Reference becomes invalid if matrix is modified
          */
-        const ocf::vec<ocf::vec<ocf::vec<T>>> &get() const noexcept { return vec_3D; }
+        const  std::vector< std::vector< std::vector<T>>> &get() const noexcept { return vec_3D; }
 
         /**
          * Returns a deep copy of the internal 3D vector
          *
          * @return Copy of vec_3D
          */
-        ocf::vec<ocf::vec<ocf::vec<T>>> get_copy() const noexcept { return vec_3D; }
+         std::vector< std::vector< std::vector<T>>> get_copy() const noexcept { return vec_3D; }
 
         /**
          * Returns a const reference to a 2D slice within the 3D vector
@@ -393,7 +393,7 @@ namespace etl
          * @return Const reference to the 2D matrix at specified depth
          * @throws out_of_range if index is invalid
          */
-        const ocf::vec<ocf::vec<T>> &get(size_t index) const
+        const  std::vector< std::vector<T>> &get(size_t index) const
         {
             if (index >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -407,7 +407,7 @@ namespace etl
          * @return Copy of the 2D matrix at specified depth
          * @throws out_of_range if index is invalid
          */
-        ocf::vec<ocf::vec<T>> get_copy(size_t index) const
+         std::vector< std::vector<T>> get_copy(size_t index) const
         {
             if (index >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -422,7 +422,7 @@ namespace etl
          * @return Const reference to the row vector
          * @throws out_of_range if either index is invalid
          */
-        const ocf::vec<T> &get(size_t ind1, size_t ind2) const
+        const  std::vector<T> &get(size_t ind1, size_t ind2) const
         {
             if (ind1 >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -439,7 +439,7 @@ namespace etl
          * @return Copy of the row vector
          * @throws out_of_range if either index is invalid
          */
-        ocf::vec<T> get_copy(size_t ind1, size_t ind2) const
+         std::vector<T> get_copy(size_t ind1, size_t ind2) const
         {
             if (ind1 >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -503,7 +503,7 @@ namespace etl
          *
          * @throws std::out_of_range If ind1 or ind2 is out of the valid range of indices.
          */
-        void at(size_t ind1, size_t ind2, ocf::vec<T> &value)
+        void at(size_t ind1, size_t ind2,  std::vector<T> &value)
         {
             if (ind1 >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -519,7 +519,7 @@ namespace etl
          * @param value The 2D vector to assign at the specified depth index.
          * @throws std::out_of_range If the provided index is out of bounds.
          */
-        void at(size_t ind1, ocf::vec<ocf::vec<T>> &value)
+        void at(size_t ind1,  std::vector< std::vector<T>> &value)
         {
             if (ind1 >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -559,7 +559,7 @@ namespace etl
          * @return vec<T> The 1D vector at the specified indices.
          * @throws std::out_of_range If either ind1 or ind2 is out of bounds.
          */
-        ocf::vec<T> at(size_t ind1, size_t ind2) const
+         std::vector<T> at(size_t ind1, size_t ind2) const
         {
             if (ind1 >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -572,10 +572,10 @@ namespace etl
          * @brief Returns a 2D vector at the specified depth index from the 3D vector.
          *
          * @param ind1 The depth index to access in the 3D vector.
-         * @return ocf::vec<ocf::vec<T>> The 2D vector at the specified depth.
+         * @return  std::vector< std::vector<T>> The 2D vector at the specified depth.
          * @throws std::out_of_range If the provided index is out of the 3D vector's range.
          */
-        ocf::vec<ocf::vec<T>> at(size_t ind1) const
+         std::vector< std::vector<T>> at(size_t ind1) const
         {
             if (ind1 >= vec_3D.size())
                 throw std::out_of_range("Depth index out of range");
@@ -588,9 +588,9 @@ namespace etl
          * This function returns a new 3D vector representing the transpose
          * of the internal data.
          *
-         * @return A ocf::vec<ocf::vec<ocf::vec<T>>> containing the transposed data.
+         * @return A  std::vector< std::vector< std::vector<T>>> containing the transposed data.
          */
-        ocf::vec<ocf::vec<ocf::vec<T>>> get_transpose() { return transpose(); }
+         std::vector< std::vector< std::vector<T>>> get_transpose() { return transpose(); }
 
         /**
          * @brief Returns a specific 2D slice of the transposed 3D vector.
@@ -599,10 +599,10 @@ namespace etl
          * Throws std::out_of_range if the index is invalid.
          *
          * @param index Index of the depth layer in the transposed 3D vector.
-         * @return A ocf::vec<ocf::vec<T>> representing the requested 2D slice.
+         * @return A  std::vector< std::vector<T>> representing the requested 2D slice.
          * @throws std::out_of_range if index < 0 or index >= number of layers.
          */
-        ocf::vec<ocf::vec<T>> get_transpose(int index) const
+         std::vector< std::vector<T>> get_transpose(int index) const
         {
             if (index < 0 || index >= static_cast<int>(transpose().size()))
                 throw std::out_of_range("Depth index out of range");
@@ -620,7 +620,7 @@ namespace etl
          * @return A vec<T> representing the requested row.
          * @throws std::out_of_range if ind1 or ind2 is out of range.
          */
-        ocf::vec<T> get_transpose(int ind1, int ind2) const
+         std::vector<T> get_transpose(int ind1, int ind2) const
         {
             if (ind1 < 0 || ind1 >= static_cast<int>(transpose().size()))
                 throw std::out_of_range("Depth index out of range");
@@ -657,7 +657,7 @@ namespace etl
          *
          * @return Const reference to the flatten member
          */
-        ocf::vec<ocf::vec<T>> &get_flatten(ocf::vec<ocf::vec<T>> &input)
+         std::vector< std::vector<T>> &get_flatten( std::vector< std::vector<T>> &input)
         {
             input = flatten_2dvec();
             return input;
@@ -668,7 +668,7 @@ namespace etl
          *
          * @return Copy of the flatten member
          */
-        ocf::vec<ocf::vec<T>> get_copy_flatten() const { return flatten_2dvec(); }
+         std::vector< std::vector<T>> get_copy_flatten() const { return flatten_2dvec(); }
 
         /**
          * Returns a const reference to a row in the flattened 2D representation
@@ -721,7 +721,7 @@ namespace etl
          *
          * @return Vector of determinants for each 2D slice
          */
-        vec<long double> get_determinant_vec(const ocf::vec<ocf::vec<ocf::vec<T>>> &input = {}) const { return determinant_vec(vec); }
+        vec<long double> get_determinant_vec(const  std::vector< std::vector< std::vector<T>>> &input = {}) const { return determinant_vec(vec); }
 
         /**
          * Accesses a specific determinant value
@@ -730,7 +730,7 @@ namespace etl
          * @return Determinant value for the specified 2D slice
          * @throws std::out_of_range if index is invalid
          */
-        long double get_determinant(size_t index, const ocf::vec<ocf::vec<ocf::vec<T>>> &input = {}) const
+        long double get_determinant(size_t index, const  std::vector< std::vector< std::vector<T>>> &input = {}) const
         {
             const vec<long double> &detvec = determinant_vec(vec);
             if (index >= detvec.size())
@@ -744,7 +744,7 @@ namespace etl
          * @param input2d 2D matrix to append
          * @throws Error if fixed depth (w) is reached
          */
-        void push(const ocf::vec<ocf::vec<T>> &input2d)
+        void push(const  std::vector< std::vector<T>> &input2d)
         {
             if (w != -1 && w == vec_3D.size())
                 throw std::runtime_error("CapacityError: Cannot exceed fixed depth");
@@ -1114,9 +1114,9 @@ namespace etl
          *
          * Allows the object to be assigned a new value using an initializer list of 3D vectors.
          *
-         * @param init An initializer list containing ocf::vec<ocf::vec<T>> elements to assign to the internal 3D vector.
+         * @param init An initializer list containing  std::vector< std::vector<T>> elements to assign to the internal 3D vector.
          */
-        void operator=(initList<ocf::vec<ocf::vec<T>>> init) noexcept { vec_3D = init; }
+        void operator=(initList< std::vector< std::vector<T>>> init) noexcept { vec_3D = init; }
 
         /**
          * @brief Adds a scalar element to all elements of the 3D vector.
@@ -1128,7 +1128,7 @@ namespace etl
         {
             if (vec_3D.empty())
                 throw std::invalid_argument("Empty Error: the 3d vector is empty");
-            for (ocf::vec<ocf::vec<T>> &input_2d : input_3D)
+            for ( std::vector< std::vector<T>> &input_2d : input_3D)
             {
                 for (vec<T> &input : input_2d)
                 {
@@ -1148,7 +1148,7 @@ namespace etl
          * @param elements The 3D vector to add.
          * @throws std::invalid_argument if either vector is empty or sizes are incompatible.
          */
-        void operator+=(const ocf::vec<ocf::vec<ocf::vec<T>>> &elements)
+        void operator+=(const  std::vector< std::vector< std::vector<T>>> &elements)
         {
             if (elements.empty() || vec_3D.empty())
                 throw std::invalid_argument("Empty Error: one of the vector or both is empty");
@@ -1176,7 +1176,7 @@ namespace etl
         {
             if (vec_3D.empty())
                 throw std::invalid_argument("Empty Error: the 3d vector is empty");
-            for (ocf::vec<ocf::vec<T>> &input_2d : input_3D)
+            for ( std::vector< std::vector<T>> &input_2d : input_3D)
             {
                 for (vec<T> &input : input_2d)
                 {
@@ -1196,7 +1196,7 @@ namespace etl
          * @param elements The 3D vector to subtract.
          * @throws std::invalid_argument if either vector is empty or sizes are incompatible.
          */
-        void operator-=(const ocf::vec<ocf::vec<ocf::vec<T>>> &elements)
+        void operator-=(const  std::vector< std::vector< std::vector<T>>> &elements)
         {
             if (elements.empty() || vec_3D.empty())
                 throw std::invalid_argument("Empty Error: one of the vector or both is empty");
@@ -1224,7 +1224,7 @@ namespace etl
         {
             if (vec_3D.empty())
                 throw std::invalid_argument("Empty Error: the 3d vector is empty");
-            for (ocf::vec<ocf::vec<T>> &input_2d : input_3D)
+            for ( std::vector< std::vector<T>> &input_2d : input_3D)
             {
                 for (vec<T> &input : input_2d)
                 {
@@ -1244,7 +1244,7 @@ namespace etl
          * @param elements The 3D vector to multiply with.
          * @throws std::invalid_argument if either vector is empty or sizes are incompatible.
          */
-        void operator*=(const ocf::vec<ocf::vec<ocf::vec<T>>> &elements)
+        void operator*=(const  std::vector< std::vector< std::vector<T>>> &elements)
         {
             if (elements.empty() || vec_3D.empty())
                 throw std::invalid_argument("Empty Error: one of the vector or both is empty");
@@ -1274,7 +1274,7 @@ namespace etl
                 throw std::invalid_argument("Empty Error: the 3d vector is empty");
             if (element == 0)
                 throw std::invalid_argument("dividing on zero is not allowed");
-            for (ocf::vec<ocf::vec<T>> &input_2d : input_3D)
+            for ( std::vector< std::vector<T>> &input_2d : input_3D)
             {
                 for (vec<T> &input : input_2d)
                 {
@@ -1294,7 +1294,7 @@ namespace etl
          * @param elements The 3D vector divisor.
          * @throws std::invalid_argument if either vector is empty or sizes are incompatible.
          */
-        void operator/=(const ocf::vec<ocf::vec<ocf::vec<T>>> &elements)
+        void operator/=(const  std::vector< std::vector< std::vector<T>>> &elements)
         {
             if (elements.empty() || vec_3D.empty())
                 throw std::invalid_argument("Empty Error: one of the vector or both is empty");
@@ -1327,7 +1327,7 @@ namespace etl
                 throw std::invalid_argument("Empty Error: the 3d vector is empty");
             if (element == 0)
                 throw std::invalid_argument("dividing on zero is not allowed");
-            for (ocf::vec<ocf::vec<T>> &input_2d : input_3D)
+            for ( std::vector< std::vector<T>> &input_2d : input_3D)
             {
                 for (vec<T> &input : input_2d)
                 {
@@ -1346,7 +1346,7 @@ namespace etl
          * @return Reference to the 2D matrix at specified depth
          * @warning No bounds checking - use with valid indices
          */
-        ocf::vec<ocf::vec<T>> &operator[](size_t i) noexcept { return vec_3D[i]; }
+         std::vector< std::vector<T>> &operator[](size_t i) noexcept { return vec_3D[i]; }
 
         /**
          * Subscript operator for const depth layer access
@@ -1355,7 +1355,7 @@ namespace etl
          * @return Const reference to the 2D matrix at specified depth
          * @warning No bounds checking - use with valid indices
          */
-        const ocf::vec<ocf::vec<T>> &operator[](size_t i) const noexcept { return vec_3D[i]; }
+        const  std::vector< std::vector<T>> &operator[](size_t i) const noexcept { return vec_3D[i]; }
 
         /**
          * Assignment operator for 3D vector replacement
@@ -1363,7 +1363,7 @@ namespace etl
          * @param input3d 3D vector to assign to the internal storage
          * @post Replaces current vec_3D with the input vector
          */
-        void operator=(const ocf::vec<ocf::vec<ocf::vec<T>>> &input3d) noexcept { vec_3D = input3d; }
+        void operator=(const  std::vector< std::vector< std::vector<T>>> &input3d) noexcept { vec_3D = input3d; }
 
         /**
          * Equality operator for 3D vector comparison
@@ -1378,7 +1378,7 @@ namespace etl
          *         false otherwise
          * @note Uses same_vec() for 2D matrix comparison
          */
-        bool operator==(const ocf::vec<ocf::vec<ocf::vec<T>>> &input3d) const noexcept
+        bool operator==(const  std::vector< std::vector< std::vector<T>>> &input3d) const noexcept
         {
             if (input3d.empty() && vec_3D.empty())
                 return true;
